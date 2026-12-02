@@ -15,23 +15,49 @@ flat hairline borders, generous whitespace, a single-column reading width.
 
 ```
 .
-├── index.html            Home: hero, about, research, highlights, selected papers
-├── people.html           PI, group members, students, collaborators
-├── publications.html     Papers grouped by year, plus software & data
-├── join.html             Open positions, how to apply, how to find us
+├── index.html              Home  ->  served at  /
+├── people/index.html       People      ->  served at  /people/
+├── publications/index.html Publications ->  served at  /publications/
+├── news/index.html         News        ->  served at  /news/
+├── join/index.html         Join us     ->  served at  /join/
 ├── assets/
-│   ├── style.css         The whole design system — the only file you need for styling
-│   └── main.js           Mobile nav toggle + sticky-header hairline (~40 lines)
-├── robots.txt            Search-engine rules
-├── sitemap.xml           Page list for search engines
-├── .nojekyll             Tells GitHub Pages to serve files as-is
+│   ├── style.css           The whole design system — the only file for styling
+│   └── main.js             Mobile nav toggle + sticky-header hairline (~40 lines)
+├── icon.svg                Favicon
+├── robots.txt              Search-engine rules
+├── sitemap.xml             Page list for search engines
+├── .nojekyll               Tells GitHub Pages to serve files as-is
 ├── .github/workflows/
-│   └── deploy-pages.yml  Automatic deployment on every push to `main`
-└── README.md             This file
+│   └── deploy-pages.yml    Automatic deployment on every push to `main`
+└── README.md               This file
 ```
+
+Each page lives in its own directory as `index.html`, so the public URLs have
+no `.html` on the end — `/publications/` rather than `/publications.html`.
+This is the standard static-site approach and needs no server configuration.
 
 There is no `package.json` and nothing to install. Open `index.html` in a
 browser and it works.
+
+### Why the pages are in directories
+
+The reference site (`rydberg.csic.es`) runs WordPress, which rewrites URLs on
+the server so `/publications/` maps to a database record. GitHub Pages is a
+plain static file host: there is no PHP and no rewrite engine, so it cannot
+strip an extension from a real filename. Putting each page in a directory with
+an `index.html` is the one way to get the same clean URLs, and it is what
+GitHub Pages is designed to serve.
+
+**The catch:** subpages sit one level deeper, so their relative paths start
+with `../`. If you edit a page inside `people/`, `publications/`, `news/` or
+`join/`, remember that:
+
+| Reference | Home page | Subpages |
+| --- | --- | --- |
+| Stylesheet | `assets/style.css` | `../assets/style.css` |
+| Favicon | `icon.svg` | `../icon.svg` |
+| Another page | `people/` | `../people/` |
+| This site's home | `./` | `../` |
 
 ---
 
