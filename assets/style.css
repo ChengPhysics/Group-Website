@@ -446,6 +446,36 @@ hr {
 .person h2 { margin-bottom: 0.35rem; }
 .person__links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; font-size: 0.9375rem; }
 
+/* --------------------------------------------------------------------------
+   8b. PEOPLE — compact overrides
+   --------------------------------------------------------------------------
+   people.html carries more blocks per screen than any other page, and each
+   one was paying the full .section padding plus generous per-row padding.
+   Everything below only tightens spacing; nothing changes type size or colour.
+   Delete this block to go back to the roomier defaults. */
+.people-page .section { padding-block: clamp(1.75rem, 3.2vw, 2.75rem); }
+.people-page .section-head { margin-bottom: 1.5rem; }
+.people-page .section-head h1,
+.people-page .section-head h2 { margin-bottom: 0.25rem; }
+
+/* One person = one row. */
+.people-page .person { padding-block: clamp(1.25rem, 2.4vw, 1.9rem); }
+/* First row in a block needs no leading space — the section padding is above it. */
+.people-page .person:first-child { padding-top: 0; }
+/* Keep the portrait from stretching the row it sits in. */
+.people-page .person__photo { max-width: 190px; }
+.people-page .person__role { margin-bottom: 0.5rem; }
+.people-page .person__links { margin-top: 0.5rem; gap: 0.85rem; }
+.people-page .person h3 { margin-bottom: 0.25rem; }
+
+/* Compact lists (students, alumni, collaborators). */
+.people-page .member-list li { padding-block: 0.5rem; }
+.people-page .member-list + * { margin-top: 0; }
+
+/* The page is one continuous block, so the band rules between sections
+   would double up with the row hairlines. */
+.people-page .section--rule + .section--rule { border-top: 0; }
+
 /* Compact member list (students, alumni). */
 .member-list { list-style: none; padding: 0; margin: 0; }
 .member-list li {
@@ -490,9 +520,14 @@ hr {
   color: var(--color-ink);
   font-weight: 600;
   font-size: var(--pub-title);
-  line-height: 1.25;
+  /* Tight leading: the space a line box reserves above the cap height and
+     below the baseline is the main source of the title-to-author gap. */
+  line-height: 0.92;
+  margin-bottom: 0;
 }
-.pub__authors { margin: 0.1rem 0 0; font-size: var(--pub-meta); line-height: 1.4; }
+/* No margin at all — the line boxes sit directly against each other, which is
+   as tight as three stacked text lines can be without overlapping. */
+.pub__authors { margin: 0; font-size: var(--pub-meta); line-height: 1.2; }
 /* Author markers: * equal contribution, † corresponding author */
 .pub__authors sup {
   font-size: 0.72em;
@@ -501,8 +536,8 @@ hr {
   color: var(--color-accent-dark);
   font-weight: 700;
 }
-/* Pulled tight against the author line — the two read as one citation block. */
-.pub__venue { margin: 0.05rem 0 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1.35; }
+/* Same treatment as the author line: no margin, tight leading. */
+.pub__venue { margin: 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1.2; }
 /* Journal name inherits the link colour (Chinese red) — do not override it. */
 .pub__venue em { font-style: normal; font-weight: 600; }
 /* Journal citation doubles as the link to the paper, so it must read as
