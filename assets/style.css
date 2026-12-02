@@ -541,8 +541,10 @@ hr {
   color: var(--color-accent-dark);
   font-weight: 700;
 }
-/* Same treatment as the author line: no margin, no added leading. */
-.pub__venue { margin: 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1; }
+/* Same treatment as the author line: no added leading. The 0.25rem margin
+   matches the author gap, so the title / authors / journal trio is evenly
+   spaced below the title. */
+.pub__venue { margin: 0.25rem 0 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1; }
 /* Journal name inherits the link colour (Chinese red) — do not override it. */
 .pub__venue em { font-style: normal; font-weight: 600; }
 /* Journal citation doubles as the link to the paper, so it must read as
