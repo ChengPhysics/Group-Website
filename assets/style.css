@@ -305,8 +305,11 @@ hr {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(420px, 62vh, 620px);
-  padding-block: clamp(3.5rem, 9vw, 6.5rem);
+  /* Shorter band. Every value below is exactly 2/3 of the original
+     (min-height was clamp(420px, 62vh, 620px), padding clamp(3.5rem, 9vw, 6.5rem)),
+     so the band keeps its proportions at every window size. */
+  min-height: clamp(280px, 41.3vh, 413px);
+  padding-block: clamp(2.33rem, 6vw, 4.33rem);
   background-color: var(--color-ink);
   color: rgba(255, 255, 255, 0.82);
   overflow: hidden;
@@ -318,10 +321,22 @@ hr {
   background-position: center;
 }
 
-.hero__inner { position: relative; z-index: 1; max-width: 46rem; }
-.hero h1 { color: #fff; margin-bottom: 0.5rem; }
-.hero p { color: rgba(255, 255, 255, 0.8); font-size: 1.125rem; max-width: 40rem; }
-.hero .btn-row { margin-top: 1.75rem; }
+/* ~1.8x the previous 46rem text block. The outer .container caps this at
+   1200px; the headline font is scaled down to match, so more words fit per
+   line without the hero growing taller. */
+.hero__inner { position: relative; z-index: 1; max-width: 82rem; }
+.hero h1 {
+  color: #fff;
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+  line-height: 1.18;
+}
+/* Same width as the headline — no separate max-width. */
+.hero p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  max-width: none;
+}
 
 .eyebrow {
   display: block;
