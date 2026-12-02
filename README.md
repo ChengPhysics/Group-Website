@@ -6,7 +6,7 @@ A static research-group homepage in plain HTML, CSS and JavaScript.
 No build step, no dependencies, no framework — edit a file, save, refresh.
 
 Design derived from the [QSLab / DONQUISHOT group site](https://rydberg.csic.es/):
-gold accent on deep-navy ink, Inter body text with Plus Jakarta Sans headings,
+deep-red accent on deep-navy ink, Inter body text with Plus Jakarta Sans headings,
 flat hairline borders, generous whitespace, a single-column reading width.
 
 ---
@@ -134,10 +134,11 @@ Open `assets/style.css`. The first section defines the entire palette:
 
 ```css
 :root {
-  --color-accent:      #dca54a;   /* links, rules, highlights  */
+  --color-accent:      #c0392b;   /* links, rules, highlights  */
+  --color-accent-dark: #96281b;   /* link hover                */
+  --color-accent-soft: #f6ece9;   /* tinted panels             */
   --color-ink:         #0f172a;   /* headings                  */
   --color-body:        #4a4a4a;   /* paragraph text            */
-  --color-accent-soft: #faf5e5;   /* tinted panels             */
   --color-bg-alt:      #fafafa;   /* alternating band grey     */
 }
 ```
@@ -145,6 +146,12 @@ Open `assets/style.css`. The first section defines the entire palette:
 Change `--color-accent` and the whole site re-brands: buttons, underlines,
 the announcement strip, publication rules, the eyebrow labels. Keep to one
 accent colour — that restraint is what makes the design look calm.
+
+**Keep the accent dark enough.** Anything lighter than roughly 4.5:1
+contrast against white will fail WCAG AA. The announcement strip in
+particular puts white text *on* the accent colour, so a light accent makes
+that line unreadable — the original gold `#dca54a` scored only 2.2:1.
+Check a candidate with any contrast checker before committing it.
 
 ### 3.6 Where the design decisions live
 
