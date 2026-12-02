@@ -9,10 +9,13 @@
    1. DESIGN TOKENS  —  change these to re-brand the whole site
    -------------------------------------------------------------------------- */
 :root {
-  /* Colours. These five values are the entire palette. */
-  --color-accent:        #dca54a;   /* links, highlights, rules            */
-  --color-accent-dark:   #d09a40;   /* link hover                          */
-  --color-accent-soft:   #faf5e5;   /* soft tinted panels                  */
+  /* Colours. These five values are the entire palette.
+     Both the accent and the dark accent clear WCAG AA (>= 4.5:1) against
+     white, so they are safe as text colour AND as a background under white
+     text — which matters for the announcement strip. */
+  --color-accent:        #c0392b;   /* links, highlights, rules            */
+  --color-accent-dark:   #96281b;   /* link hover                          */
+  --color-accent-soft:   #f6ece9;   /* soft tinted panels                  */
   --color-ink:           #0f172a;   /* headings, darkest text              */
   --color-body:          #4a4a4a;   /* paragraph text                      */
 
@@ -302,7 +305,7 @@ hr {
   overflow: hidden;
   /* Swap this for your own photo, e.g.  background-image: url("img/hero.jpg"); */
   background-image: var(--color-hero-overlay),
-    radial-gradient(1100px 520px at 78% 18%, rgba(220, 165, 74, 0.30), transparent 60%),
+    radial-gradient(1100px 520px at 78% 18%, rgba(192, 57, 43, 0.34), transparent 60%),
     linear-gradient(135deg, #101a33 0%, #0f172a 55%, #1b2438 100%);
   background-size: cover;
   background-position: center;
