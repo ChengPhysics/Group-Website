@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=5">
+<link rel="stylesheet" href="assets/style.css?v=6">
 </head>
 
 <body>
@@ -42,79 +42,61 @@
       <div class="section-head">
         <span class="eyebrow">News</span>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">Lab news</h1>
-        <p>
-          New results, arrivals, awards and talks. Newest first.
-        </p>
+        <p>New results, arrivals, awards and talks. Newest first.</p>
       </div>
 
       <!-- ================= NEWS ITEMS ================================
-           Copy one whole <article class="person"> block per news item and
-           put the newest at the top. Delete the block when it stops being
-           news — a short, current list reads better than a long archive.
+           Copy one whole <article class="news-item"> block per news item,
+           newest at the top. Delete a block once it stops being news — a
+           short, current list reads better than a long archive.
            ============================================================= -->
-      <div style="max-width:var(--container-narrow)">
+      <div class="news-body">
 
-        <article class="person" style="padding-top:0;grid-template-columns:1fr">
-          <div>
-            <p class="person__role" style="margin-bottom:0.4rem">
-              <time datetime="2026-11">November 2026</time>
-            </p>
-            <h3 style="font-size:1.35rem">New preprint: fractional Chern insulators</h3>
-            <p>
-              Xingke Wang and Cheng Chen posted
-              <a href="https://arxiv.org/abs/2611.35057">arXiv:2611.35057</a>,
-              proposing how fractional Chern insulators could be realised in
-              laser-addressed dipolar Rydberg arrays, where synthetic gauge
-              fields and strong interactions coexist.
-            </p>
-          </div>
+        <article class="news-item">
+          <p class="news-item__date"><time datetime="2026-11">November 2026</time></p>
+          <h3 class="news-item__title">New preprint: fractional Chern insulators</h3>
+          <p>
+            Xingke Wang and Cheng Chen posted
+            <a href="https://arxiv.org/abs/2611.35057">arXiv:2611.35057</a>,
+            proposing how fractional Chern insulators could be realised in
+            laser-addressed dipolar Rydberg arrays, where synthetic gauge
+            fields and strong interactions coexist.
+          </p>
         </article>
 
-        <article class="person" style="grid-template-columns:1fr">
-          <div>
-            <p class="person__role" style="margin-bottom:0.4rem">
-              <time datetime="2026-08">August 2026</time>
-            </p>
-            <h3 style="font-size:1.35rem">Electron spin interactions between Rydberg atoms observed</h3>
-            <p>
-              Our first result from the Institute of Physics apparatus:
-              <a href="https://arxiv.org/abs/2608.23711">arXiv:2608.23711</a>
-              reports the magnetic interaction between Rydberg atoms arising
-              from spin–orbit coupling combined with dipole–dipole coupling,
-              and confirms its dependence on the atoms' relative positions
-              through spin-exchange dynamics.
-            </p>
-          </div>
+        <article class="news-item">
+          <p class="news-item__date"><time datetime="2026-08">August 2026</time></p>
+          <h3 class="news-item__title">Electron spin interactions between Rydberg atoms observed</h3>
+          <p>
+            Our first result from the Institute of Physics apparatus:
+            <a href="https://arxiv.org/abs/2608.23711">arXiv:2608.23711</a>
+            reports the magnetic interaction between Rydberg atoms arising
+            from spin–orbit coupling combined with dipole–dipole coupling,
+            and confirms its dependence on the atoms' relative positions
+            through spin-exchange dynamics.
+          </p>
         </article>
 
-        <article class="person" style="grid-template-columns:1fr">
-          <div>
-            <p class="person__role" style="margin-bottom:0.4rem">
-              <time datetime="2025">2025</time>
-            </p>
-            <h3 style="font-size:1.35rem">Doped quantum antiferromagnet in <em>Nature</em></h3>
-            <p>
-              Our paper
-              <a href="https://www.nature.com/articles/s41586-025-09377-1">Realization
-              of a doped quantum antiferromagnet in a Rydberg tweezer array</a>
-              appeared in <em>Nature</em> <strong>644</strong>, 889–895.
-            </p>
-          </div>
+        <article class="news-item">
+          <p class="news-item__date"><time datetime="2025">2025</time></p>
+          <h3 class="news-item__title">Doped quantum antiferromagnet in <em>Nature</em></h3>
+          <p>
+            Our paper
+            <a href="https://www.nature.com/articles/s41586-025-09377-1">Realization
+            of a doped quantum antiferromagnet in a Rydberg tweezer array</a>
+            appeared in <em>Nature</em> <strong>644</strong>, 889–895.
+          </p>
         </article>
 
-        <article class="person" style="grid-template-columns:1fr">
-          <div>
-            <p class="person__role" style="margin-bottom:0.4rem">
-              <time datetime="2024-09">September 2024</time>
-            </p>
-            <h3 style="font-size:1.35rem">The group starts at the Institute of Physics</h3>
-            <p>
-              Cheng Chen joined the Institute of Physics, Chinese Academy of
-              Sciences as a Special Research Fellow through the Chinese Academy of Sciences Talent
-              Introduction Programme, and began building the Rydberg atom
-              array laboratory.
-            </p>
-          </div>
+        <article class="news-item">
+          <p class="news-item__date"><time datetime="2024-09">September 2024</time></p>
+          <h3 class="news-item__title">The group starts at the Institute of Physics</h3>
+          <p>
+            Cheng Chen joined the Institute of Physics, Chinese Academy of
+            Sciences as a Special Research Fellow through the Academy's Talent
+            Introduction Programme, and began building the Rydberg atom array
+            laboratory.
+          </p>
         </article>
 
       </div>
@@ -127,9 +109,7 @@
       <div class="split">
         <div>
           <h2>Conferences &amp; talks</h2>
-          <p style="font-size:0.9375rem">
-            Where to find us. Replace with your own schedule.
-          </p>
+          <p style="font-size:0.9375rem">Where to find us. Replace with your own schedule.</p>
         </div>
         <ul class="member-list" style="margin-top:0">
           <li><strong>Conference name</strong><span>City · Month Year · contributed talk</span></li>

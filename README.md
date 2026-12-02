@@ -185,32 +185,41 @@ If you want to adjust the feel rather than the colour:
 ### 3.8 Adding a publication
 
 Each entry in `publications.html` is one `<li class="pub">` block. Copy an
-existing one and edit the four parts — keep the classes, change the text:
+existing one and edit the three parts — keep the classes, change the text:
 
 ```html
 <li class="pub">
   <p class="pub__title">Paper title goes here</p>
-  <p class="pub__authors">First Author, Second Author, <strong>Cheng Chen</strong>, Last Author</p>
-  <p class="pub__venue"><a href="https://doi.org/10.1103/PhysRevLett.119.203402" target="_blank" rel="noopener"><em>Physical Review Letters</em> <strong>119</strong>, 203402 (2017)</a></p>
-  <div class="pub__links">
-    <a href="https://arxiv.org/abs/2002.11906" target="_blank" rel="noopener">[arXiv]</a>
-  </div>
+  <p class="pub__authors">First Author<sup>*</sup>, Second Author, <strong>Cheng Chen</strong><sup>*†</sup>, Last Author<sup>†</sup></p>
+  <p class="pub__venue"><a href="https://doi.org/10.1103/PhysRevLett.119.203402" target="_blank" rel="noopener"><em>Physical Review Letters</em> <strong>119</strong>, 203402 (2017)</a>. <a class="pub__arxiv" href="https://arxiv.org/abs/2002.11906" target="_blank" rel="noopener">[arXiv]</a></p>
 </li>
 ```
 
-Three conventions the page follows:
+Four conventions the page follows:
 
 - **Full author names**, not initials. The PI's name is wrapped in
   `<strong>` so it stands out in long author lists.
-- **The journal citation is the link** to the published paper (`doi.org/...`).
-  It is underlined so it reads as clickable.
-- **`[arXiv]` is a separate pill link.** If a paper has no preprint, delete
-  the whole `<div class="pub__links">` block.
+- **Markers sit in `<sup>`** directly after the name: `*` = equal
+  contribution, `†` = corresponding author. Write `*†` for both. The legend
+  at the top of the page explains them.
+- **The journal citation is the link** to the published paper (`doi.org/...`),
+  underlined so it reads as clickable. **`[arXiv]` follows it after a full
+  stop**, on the same line.
+- **Preprint-only papers** have no journal citation. Show the identifier
+  itself as the link, and omit `[arXiv]`:
+
+  ```html
+  <p class="pub__venue"><a href="https://doi.org/10.48550/arXiv.2608.23711" target="_blank" rel="noopener">arXiv: 2608.23711</a></p>
+  ```
 
 Year groups are plain `<h2 class="pub-year">` headings. To add a paper to an
 existing year, put it inside that year's `<ul class="pub-list">`. To start a
 new year, copy the heading plus `<ul class="pub-list">…</ul>` pair, and give
-the heading `style="margin-top:3rem"` (the first year group must not have it).
+the heading `style="margin-top:2.25rem"` (the first year group must not have it).
+
+The list is set to the full container width, because long author lists read
+badly in a narrow column. Row spacing is `padding-block: 0.85rem` on `.pub`
+in `assets/style.css` if you want it looser or tighter.
 
 ---
 
@@ -221,9 +230,13 @@ records, since they were transcribed from the Institute of Physics profile page:
 
 - Group name, PI name, institute, email, postal address.
 - The full 13-paper publication list on `publications.html`. Author lists came
-  from CrossRef (for journal articles) and the arXiv API (for preprints), and
+  from CrossRef (for journal articles) and the arXiv API (for preprints);
   every journal DOI and arXiv identifier was verified to point at the paper it
   claims to.
+- The `*` (equal contribution) and `†` (corresponding author) markers, taken
+  from your IOP profile page. **These cannot be fetched automatically** — no
+  bibliographic API carries them — so when you add a paper you must set them
+  yourself.
 - The PI entry on `people.html` (career history, education, collaborators).
 - Open positions on `join.html`, based on your profile's recruitment text.
 - The News page, built from the dated results in your profile.
@@ -234,16 +247,17 @@ records, since they were transcribed from the Institute of Physics profile page:
    boxes. See §3.2. A portrait of the PI matters most.
 2. **Group members.** The non-PI entries on `people.html` are invented
    placeholders. Replace or delete them.
-3. **Equal-contribution and corresponding-author markers.** The page shows
-   full author lists only. If you want the `*` and `†` footnote markers back,
-   add them by hand — they are not in CrossRef, so they cannot be fetched
-   automatically and must come from you.
+3. **One author list differs from the published version.** For the 2024 PRL on
+   arbitrary local controls, your profile lists 11 authors while CrossRef's
+   record of the published paper lists 12 (it adds Yuki Torii Chew, between
+   Bastien Gély and Daniel Barredo). I followed your profile and wrote 12.
+   Check which is right and correct the entry if needed.
 4. **Scholar / ORCID links.** The footer and PI links point at the bare
    `scholar.google.com` and `orcid.org` homepages. Replace with your own
    profile URLs, or delete those two links.
-4. **arXiv author link.** `https://arxiv.org/a/chen_c_1` is a guess at your
+5. **arXiv author link.** `https://arxiv.org/a/chen_c_1` is a guess at your
    arXiv author ID. Check it; if wrong, use your real one or delete it.
-5. **Directions.** The "Getting here" paragraph on `join.html` is a
+6. **Directions.** The "Getting here" paragraph on `join.html` is a
    placeholder.
 6. **Hero background.** Currently a CSS gradient. Add a lab photo per §3.3.
 
