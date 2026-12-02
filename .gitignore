@@ -9,3 +9,15 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Drop-box for images waiting to be wired into the site. The README stays
+# tracked; the images themselves must not be committed from here — they are
+# copied into img/people/ or img/news/ when they are wired up.
+incoming/*.jpg
+incoming/*.jpeg
+incoming/*.png
+incoming/*.webp
+incoming/*.gif
+incoming/*.avif
+incoming/*.JPG
+incoming/*.PNG
