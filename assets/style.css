@@ -44,11 +44,11 @@
   --shadow-soft:  0 1px 2px rgba(15, 23, 42, 0.04);
 
   /* Publication text sizes — raise these to make the paper list bigger.
-     The authors and journal lines are deliberately the same size as body
-     text so long author lists stay legible. */
-  --pub-title:    1.1875rem;   /* paper title            */
-  --pub-meta:     1.0625rem;   /* authors + journal      */
-  --pub-link:     0.9375rem;   /* [arXiv] and other pills */
+     The authors and journal lines are deliberately a touch larger than body
+     text so long author lists stay comfortable to read. */
+  --pub-title:    1.375rem;    /* paper title             (22px) */
+  --pub-meta:     1.125rem;    /* authors + journal       (18px) */
+  --pub-link:     1rem;        /* [arXiv] and other pills (16px) */
 }
 
 /* --------------------------------------------------------------------------
@@ -462,7 +462,7 @@ hr {
 
 .pub-list { list-style: none; padding: 0; margin: 0; }
 .pub {
-  padding-block: 1.35rem;
+  padding-block: 1.6rem;
   border-bottom: 1px solid var(--color-line);
   font-size: var(--pub-meta);
 }
@@ -470,10 +470,10 @@ hr {
   color: var(--color-ink);
   font-weight: 600;
   font-size: var(--pub-title);
-  line-height: 1.35;
+  line-height: 1.32;
 }
-.pub__authors { margin: 0.35rem 0 0; font-size: var(--pub-meta); line-height: 1.55; }
-.pub__venue { margin: 0.35rem 0 0; font-size: var(--pub-meta); color: var(--color-muted); }
+.pub__authors { margin: 0.45rem 0 0; font-size: var(--pub-meta); line-height: 1.6; }
+.pub__venue { margin: 0.45rem 0 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1.5; }
 .pub__venue em { color: var(--color-body); font-style: normal; font-weight: 600; }
 /* Journal citation doubles as the link to the paper, so it must read as
    clickable — underlined, like a normal reference. */
