@@ -520,14 +520,18 @@ hr {
   color: var(--color-ink);
   font-weight: 600;
   font-size: var(--pub-title);
-  /* Tight leading: the space a line box reserves above the cap height and
-     below the baseline is the main source of the title-to-author gap. */
-  line-height: 0.92;
-  margin-bottom: 0;
+  /* Leading below 1. Line-height is what reserves empty space above the cap
+     height and below the descenders, so this is where the title-to-author gap
+     comes from. 0.95 still leaves the title's own glyphs clear of each other,
+     so a two-line title does not overlap. */
+  line-height: 0.95;
+  margin: 0;
 }
-/* No margin at all — the line boxes sit directly against each other, which is
-   as tight as three stacked text lines can be without overlapping. */
-.pub__authors { margin: 0; font-size: var(--pub-meta); line-height: 1.2; }
+/* line-height 1 = the glyph box with no added leading. What remains between
+   the title baseline and the author capitals is the descender clearance
+   (g, y, p, é) plus the accent clearance above the caps — about 5px, which
+   cannot be removed without the two lines touching. */
+.pub__authors { margin: 0; font-size: var(--pub-meta); line-height: 1; }
 /* Author markers: * equal contribution, † corresponding author */
 .pub__authors sup {
   font-size: 0.72em;
@@ -536,8 +540,8 @@ hr {
   color: var(--color-accent-dark);
   font-weight: 700;
 }
-/* Same treatment as the author line: no margin, tight leading. */
-.pub__venue { margin: 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1.2; }
+/* Same treatment as the author line: no margin, no added leading. */
+.pub__venue { margin: 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1; }
 /* Journal name inherits the link colour (Chinese red) — do not override it. */
 .pub__venue em { font-style: normal; font-weight: 600; }
 /* Journal citation doubles as the link to the paper, so it must read as
