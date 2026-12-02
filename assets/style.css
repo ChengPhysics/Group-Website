@@ -527,11 +527,12 @@ hr {
   line-height: 0.95;
   margin: 0;
 }
-/* line-height 1 = the glyph box with no added leading. What remains between
-   the title baseline and the author capitals is the descender clearance
-   (g, y, p, é) plus the accent clearance above the caps — about 5px, which
-   cannot be removed without the two lines touching. */
-.pub__authors { margin: 0; font-size: var(--pub-meta); line-height: 1; }
+/* line-height 1 = the glyph box with no added leading, so the only space left
+   between the title baseline and the author capitals is the descender
+   clearance (g, y, p, é) plus the accent clearance above the caps — about 5px.
+   The margin then adds a deliberate 0.25rem (4px, ~0.2 of the 18px line) back
+   on top of that, for a total of roughly 9px. */
+.pub__authors { margin: 0.25rem 0 0; font-size: var(--pub-meta); line-height: 1; }
 /* Author markers: * equal contribution, † corresponding author */
 .pub__authors sup {
   font-size: 0.72em;
