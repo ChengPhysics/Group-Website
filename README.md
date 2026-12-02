@@ -6,7 +6,7 @@ A static research-group homepage in plain HTML, CSS and JavaScript.
 No build step, no dependencies, no framework — edit a file, save, refresh.
 
 Design derived from the [QSLab / DONQUISHOT group site](https://rydberg.csic.es/):
-deep-red accent on deep-navy ink, Inter body text with Plus Jakarta Sans headings,
+Chinese-red accent on deep-navy ink, Inter body text with Plus Jakarta Sans headings,
 flat hairline borders, generous whitespace, a single-column reading width.
 
 ---
@@ -134,26 +134,41 @@ Open `assets/style.css`. The first section defines the entire palette:
 
 ```css
 :root {
-  --color-accent:      #c0392b;   /* links, rules, highlights  */
-  --color-accent-dark: #96281b;   /* link hover                */
-  --color-accent-soft: #f6ece9;   /* tinted panels             */
-  --color-ink:         #0f172a;   /* headings                  */
-  --color-body:        #4a4a4a;   /* paragraph text            */
-  --color-bg-alt:      #fafafa;   /* alternating band grey     */
+  --color-accent:      #cf1322;   /* Chinese red: links, rules, highlights */
+  --color-accent-dark: #a81e1e;   /* link hover + announcement strip       */
+  --color-accent-soft: #fbeaea;   /* tinted panels                         */
+  --color-ink:         #0f172a;   /* headings                              */
+  --color-body:        #4a4a4a;   /* paragraph text                        */
+  --color-bg-alt:      #fafafa;   /* alternating band grey                 */
 }
 ```
 
 Change `--color-accent` and the whole site re-brands: buttons, underlines,
-the announcement strip, publication rules, the eyebrow labels. Keep to one
-accent colour — that restraint is what makes the design look calm.
+publication rules, the eyebrow labels. Keep to one accent colour — that
+restraint is what makes the design look calm.
 
-**Keep the accent dark enough.** Anything lighter than roughly 4.5:1
-contrast against white will fail WCAG AA. The announcement strip in
-particular puts white text *on* the accent colour, so a light accent makes
-that line unreadable — the original gold `#dca54a` scored only 2.2:1.
-Check a candidate with any contrast checker before committing it.
+**Two reds, on purpose.** `--color-accent` is the bright Chinese red used for
+text, rules and button hovers. `--color-accent-dark` is a darker shade used
+wherever white text sits *on* the colour (the announcement strip) and for link
+hover states. Bright reds lose contrast fast: white on `#cf1322` scores 5.6:1,
+which passes WCAG AA, but anything brighter than roughly `#dc2626` starts to
+fail. If you brighten the accent further, send the announcement strip's
+background to an even darker red to compensate.
 
-### 3.6 Where the design decisions live
+### 3.6 Making the publication list bigger or smaller
+
+Three tokens in `:root` control the whole paper list:
+
+```css
+--pub-title:    1.1875rem;   /* paper title            (19px) */
+--pub-meta:     1.0625rem;   /* authors + journal line (17px) */
+--pub-link:     0.9375rem;   /* [arXiv] pill           (15px) */
+```
+
+Raise `--pub-meta` if long author lists still feel cramped — it is currently
+the same size as body text on purpose. Nothing else needs editing.
+
+### 3.7 Where the design decisions live
 
 If you want to adjust the feel rather than the colour:
 
@@ -167,17 +182,51 @@ If you want to adjust the feel rather than the colour:
 
 ---
 
-## 3.7 What is done, and what still needs you
+### 3.8 Adding a publication
+
+Each entry in `publications.html` is one `<li class="pub">` block. Copy an
+existing one and edit the four parts — keep the classes, change the text:
+
+```html
+<li class="pub">
+  <p class="pub__title">Paper title goes here</p>
+  <p class="pub__authors">First Author, Second Author, <strong>Cheng Chen</strong>, Last Author</p>
+  <p class="pub__venue"><a href="https://doi.org/10.1103/PhysRevLett.119.203402" target="_blank" rel="noopener"><em>Physical Review Letters</em> <strong>119</strong>, 203402 (2017)</a></p>
+  <div class="pub__links">
+    <a href="https://arxiv.org/abs/2002.11906" target="_blank" rel="noopener">[arXiv]</a>
+  </div>
+</li>
+```
+
+Three conventions the page follows:
+
+- **Full author names**, not initials. The PI's name is wrapped in
+  `<strong>` so it stands out in long author lists.
+- **The journal citation is the link** to the published paper (`doi.org/...`).
+  It is underlined so it reads as clickable.
+- **`[arXiv]` is a separate pill link.** If a paper has no preprint, delete
+  the whole `<div class="pub__links">` block.
+
+Year groups are plain `<h2 class="pub-year">` headings. To add a paper to an
+existing year, put it inside that year's `<ul class="pub-list">`. To start a
+new year, copy the heading plus `<ul class="pub-list">…</ul>` pair, and give
+the heading `style="margin-top:3rem"` (the first year group must not have it).
+
+---
+
+### 3.9 What is done, and what still needs you
 
 **Already filled in with your real details.** Verify these against your own
 records, since they were transcribed from the Institute of Physics profile page:
 
 - Group name, PI name, institute, email, postal address.
-- The full 14-paper publication list on `publications.html`, with journal and
-  arXiv links. Every link was checked against CrossRef / the arXiv API and
-  confirmed to point at the paper it claims to.
+- The full 13-paper publication list on `publications.html`. Author lists came
+  from CrossRef (for journal articles) and the arXiv API (for preprints), and
+  every journal DOI and arXiv identifier was verified to point at the paper it
+  claims to.
 - The PI entry on `people.html` (career history, education, collaborators).
 - Open positions on `join.html`, based on your profile's recruitment text.
+- The News page, built from the dated results in your profile.
 
 **Still needs you:**
 
@@ -185,7 +234,11 @@ records, since they were transcribed from the Institute of Physics profile page:
    boxes. See §3.2. A portrait of the PI matters most.
 2. **Group members.** The non-PI entries on `people.html` are invented
    placeholders. Replace or delete them.
-3. **Scholar / ORCID links.** The footer and PI links point at the bare
+3. **Equal-contribution and corresponding-author markers.** The page shows
+   full author lists only. If you want the `*` and `†` footnote markers back,
+   add them by hand — they are not in CrossRef, so they cannot be fetched
+   automatically and must come from you.
+4. **Scholar / ORCID links.** The footer and PI links point at the bare
    `scholar.google.com` and `orcid.org` homepages. Replace with your own
    profile URLs, or delete those two links.
 4. **arXiv author link.** `https://arxiv.org/a/chen_c_1` is a guess at your

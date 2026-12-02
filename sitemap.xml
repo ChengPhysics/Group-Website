@@ -17,6 +17,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://chengphysics.github.io/Group-Website/news.html</loc>
+    <lastmod>2026-01-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://chengphysics.github.io/Group-Website/join.html</loc>
     <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>

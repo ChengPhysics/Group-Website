@@ -10,12 +10,12 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Colours. These five values are the entire palette.
-     Both the accent and the dark accent clear WCAG AA (>= 4.5:1) against
-     white, so they are safe as text colour AND as a background under white
-     text — which matters for the announcement strip. */
-  --color-accent:        #c0392b;   /* links, highlights, rules            */
-  --color-accent-dark:   #96281b;   /* link hover                          */
-  --color-accent-soft:   #f6ece9;   /* soft tinted panels                  */
+     Chinese red. Both the accent and the dark accent clear WCAG AA (>= 4.5:1)
+     against white, so they are safe as text colour AND as a background under
+     white text. */
+  --color-accent:        #cf1322;   /* Chinese red: links, rules, highlights */
+  --color-accent-dark:   #a81e1e;   /* link hover + announcement strip       */
+  --color-accent-soft:   #fbeaea;   /* soft tinted panels                    */
   --color-ink:           #0f172a;   /* headings, darkest text              */
   --color-body:          #4a4a4a;   /* paragraph text                      */
 
@@ -42,6 +42,13 @@
   --header-h:     76px;
 
   --shadow-soft:  0 1px 2px rgba(15, 23, 42, 0.04);
+
+  /* Publication text sizes — raise these to make the paper list bigger.
+     The authors and journal lines are deliberately the same size as body
+     text so long author lists stay legible. */
+  --pub-title:    1.1875rem;   /* paper title            */
+  --pub-meta:     1.0625rem;   /* authors + journal      */
+  --pub-link:     0.9375rem;   /* [arXiv] and other pills */
 }
 
 /* --------------------------------------------------------------------------
@@ -305,7 +312,7 @@ hr {
   overflow: hidden;
   /* Swap this for your own photo, e.g.  background-image: url("img/hero.jpg"); */
   background-image: var(--color-hero-overlay),
-    radial-gradient(1100px 520px at 78% 18%, rgba(192, 57, 43, 0.34), transparent 60%),
+    radial-gradient(1100px 520px at 78% 18%, rgba(207, 19, 34, 0.30), transparent 60%),
     linear-gradient(135deg, #101a33 0%, #0f172a 55%, #1b2438 100%);
   background-size: cover;
   background-position: center;
@@ -327,9 +334,11 @@ hr {
   color: var(--color-accent);
 }
 
-/* Slim strip under the hero used for announcements / open positions. */
+/* Slim strip under the hero used for announcements / open positions.
+   Uses the DARKER red: white text on the bright accent would fall below
+   WCAG AA (4.5:1). */
 .notice {
-  background: var(--color-accent);
+  background: var(--color-accent-dark);
   color: #fff;
 }
 .notice__inner {
@@ -442,7 +451,7 @@ hr {
    -------------------------------------------------------------------------- */
 .pub-year {
   font-family: var(--font-display);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--color-muted);
@@ -453,15 +462,38 @@ hr {
 
 .pub-list { list-style: none; padding: 0; margin: 0; }
 .pub {
-  padding-block: 1.15rem;
+  padding-block: 1.35rem;
   border-bottom: 1px solid var(--color-line);
-  font-size: 1rem;
+  font-size: var(--pub-meta);
 }
-.pub__title { color: var(--color-ink); font-weight: 600; }
-.pub__authors { margin: 0.2rem 0 0; font-size: 0.9375rem; }
-.pub__venue { margin: 0.3rem 0 0; font-size: 0.9375rem; color: var(--color-muted); }
+.pub__title {
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: var(--pub-title);
+  line-height: 1.35;
+}
+.pub__authors { margin: 0.35rem 0 0; font-size: var(--pub-meta); line-height: 1.55; }
+.pub__venue { margin: 0.35rem 0 0; font-size: var(--pub-meta); color: var(--color-muted); }
 .pub__venue em { color: var(--color-body); font-style: normal; font-weight: 600; }
-.pub__links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.5rem; font-size: 0.875rem; }
+/* Journal citation doubles as the link to the paper, so it must read as
+   clickable — underlined, like a normal reference. */
+.pub__venue a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.pub__venue a:hover { text-decoration-thickness: 2px; }
+.pub__links { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 0.7rem; font-size: var(--pub-link); }
+.pub__links a {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--pub-link);
+  line-height: 1.5;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.pub__links a:hover { border-color: var(--color-accent); color: var(--color-accent-dark); }
 .pub__tag {
   display: inline-block;
   margin-left: 0.5rem;
