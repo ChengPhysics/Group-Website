@@ -1,4 +1,6 @@
-# Group website template
+# Rydberg Atom Arrays Group — website
+
+Live at <https://chengphysics.github.io/Group-Website/>
 
 A static research-group homepage in plain HTML, CSS and JavaScript.
 No build step, no dependencies, no framework — edit a file, save, refresh.
@@ -13,10 +15,10 @@ flat hairline borders, generous whitespace, a single-column reading width.
 
 ```
 .
-├── index.html            Research / landing page  (hero, about, themes, selected papers)
-├── people.html           PI, researchers, students, alumni, collaborators
+├── index.html            Home: hero, about, research, highlights, selected papers
+├── people.html           PI, group members, students, collaborators
 ├── publications.html     Papers grouped by year, plus software & data
-├── join.html             Open positions, how to apply, how to find you
+├── join.html             Open positions, how to apply, how to find us
 ├── assets/
 │   ├── style.css         The whole design system — the only file you need for styling
 │   └── main.js           Mobile nav toggle + sticky-header hairline (~40 lines)
@@ -54,27 +56,19 @@ Then open <http://localhost:8000>.
 
 Work through this list once and the site is done.
 
-### 3.1 Search and replace
+### 3.1 Group identity — already filled in
 
-Open all four `.html` files and replace these strings. In VS Code press
-`Ctrl+Shift+H` (Windows/Linux) or `Cmd+Shift+H` (macOS) to replace across
-the whole folder at once.
-
-| Find | Replace with |
-| --- | --- |
-| `Group Name` | your group's name |
-| `Your University` | your university / institute |
-| `your.name@university.edu` | your email |
-| `Prof. Your Name` | your name |
-| `Your Name` (in author lists) | your name, as you want it cited |
-| `https://USERNAME.github.io/REPOSITORY/` | your real Pages URL (see §5) |
+The placeholder text has already been replaced with the real details:
+group name, PI name, institute, email (`cheng.chen@iphy.ac.cn`) and the
+Institute of Physics address are live across all four pages. See §3.7 for
+what still needs your attention.
 
 ### 3.2 Add your photo and other images
 
-Create an `img/` folder and drop your files in it. The template expects:
+Create an `img/` folder and drop your files in it. The pages currently expect:
 
 ```
-img/pi.jpg          portrait of you          (4:5 ratio crops best, e.g. 800×1000)
+img/chen.jpg        portrait of the PI        (4:5 ratio crops best, e.g. 800×1000)
 img/postdoc.jpg     portrait of a postdoc
 img/phd1.jpg        portrait of a student
 img/phd2.jpg
@@ -83,13 +77,13 @@ img/phd2.jpg
 Then replace the placeholder blocks in `people.html`. Find this line:
 
 ```html
-<div class="person__photo person__photo--placeholder">img/pi.jpg</div>
+<div class="person__photo person__photo--placeholder">img/chen.jpg</div>
 ```
 
 and replace it with:
 
 ```html
-<img class="person__photo" src="img/pi.jpg" alt="Portrait of Prof. Your Name">
+<img class="person__photo" src="img/chen.jpg" alt="Portrait of Prof. Cheng Chen">
 ```
 
 Always keep the `alt` text — it is what screen readers announce, and it is
@@ -163,6 +157,35 @@ If you want to adjust the feel rather than the colour:
 | `--header-h` | header height, also sets scroll anchor offset |
 | `--radius` / `--radius-pill` | corner rounding |
 | `--gutter` | left/right page padding, fluid on small screens |
+
+---
+
+## 3.7 What is done, and what still needs you
+
+**Already filled in with your real details.** Verify these against your own
+records, since they were transcribed from the Institute of Physics profile page:
+
+- Group name, PI name, institute, email, postal address.
+- The full 14-paper publication list on `publications.html`, with journal and
+  arXiv links. Every link was checked against CrossRef / the arXiv API and
+  confirmed to point at the paper it claims to.
+- The PI entry on `people.html` (career history, education, collaborators).
+- Open positions on `join.html`, based on your profile's recruitment text.
+
+**Still needs you:**
+
+1. **Photos.** There are none yet — `people.html` shows dashed placeholder
+   boxes. See §3.2. A portrait of the PI matters most.
+2. **Group members.** The non-PI entries on `people.html` are invented
+   placeholders. Replace or delete them.
+3. **Scholar / ORCID links.** The footer and PI links point at the bare
+   `scholar.google.com` and `orcid.org` homepages. Replace with your own
+   profile URLs, or delete those two links.
+4. **arXiv author link.** `https://arxiv.org/a/chen_c_1` is a guess at your
+   arXiv author ID. Check it; if wrong, use your real one or delete it.
+5. **Directions.** The "Getting here" paragraph on `join.html` is a
+   placeholder.
+6. **Hero background.** Currently a CSS gradient. Add a lab photo per §3.3.
 
 ---
 

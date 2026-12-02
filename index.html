@@ -4,44 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- ==== EDIT: page title + description ================================ -->
-<title>Group Name — Principal Investigator</title>
-<meta name="description" content="We study quantum materials and light–matter interaction using ultra-cold atoms, precision spectroscopy and machine learning. Led by Prof. Your Name at Your University.">
-<link rel="canonical" href="https://USERNAME.github.io/REPOSITORY/">
-<!-- ==================================================================== -->
-
-<!-- Social preview. Delete these three lines if you do not want link cards. -->
+<title>Rydberg Atom Arrays Group — Cheng Chen, Institute of Physics CAS</title>
+<meta name="description" content="We build Rydberg atom array quantum simulators — single atoms trapped in optical tweezers — to study quantum magnetism, spin squeezing and non-equilibrium quantum many-body dynamics. Led by Prof. Cheng Chen at the Institute of Physics, Chinese Academy of Sciences.">
+<link rel="canonical" href="https://chengphysics.github.io/Group-Website/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Group Name — Principal Investigator">
-<meta property="og:description" content="Quantum materials and light–matter interaction. Led by Prof. Your Name.">
-<meta property="og:url" content="https://USERNAME.github.io/REPOSITORY/">
+<meta property="og:title" content="Rydberg Atom Arrays Group — Institute of Physics CAS">
+<meta property="og:description" content="Quantum simulation with Rydberg atom arrays. Led by Prof. Cheng Chen.">
+<meta property="og:url" content="https://chengphysics.github.io/Group-Website/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=1">
+<link rel="stylesheet" href="assets/style.css?v=2">
 </head>
 
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 
-<!-- ===================== HEADER (identical on every page) ==============
-     When you add or rename a page, update the nav in ALL .html files.
-     The `aria-current="page"` attribute marks the active entry.
+<!-- ===================== HEADER =======================================
+     The nav is duplicated in every .html file. If you change it here,
+     change it in people.html, publications.html and join.html too.
      ==================================================================== -->
 <header class="site-header">
   <div class="container header-inner">
 
     <a class="brand" href="./">
-      <span class="brand__name">Group Name</span>
-      <span class="brand__sub">Your University</span>
+      <span class="brand__name">Rydberg Atom Arrays Group</span>
+      <span class="brand__sub">Institute of Physics, CAS</span>
     </a>
 
     <button class="nav-toggle" type="button" aria-label="Toggle navigation"
             aria-controls="site-nav" aria-expanded="false"><span></span></button>
 
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="./" aria-current="page">Research</a>
+      <a href="./" aria-current="page">Home</a>
+      <a href="index.html#research">Research</a>
       <a href="people.html">People</a>
       <a href="publications.html">Publications</a>
       <a href="join.html">Join us</a>
@@ -56,12 +53,12 @@
   <section class="hero">
     <div class="container">
       <div class="hero__inner">
-        <span class="eyebrow">Group Name · Your University</span>
-        <h1>Quantum materials, one atom at a time.</h1>
+        <span class="eyebrow">Quantum Simulation with Rydberg Atom Arrays</span>
+        <h1>Thousands of single atoms, arranged on demand.</h1>
         <p>
-          We build and operate precision experiments that probe how quantum
-          matter behaves far from equilibrium — combining ultra-cold atoms,
-          single-particle control and data-driven analysis.
+          We trap individual atoms in optical tweezers and assemble them into
+          programmable arrays, using Rydberg interactions to engineer quantum
+          many-body Hamiltonians that classical computers cannot reach.
         </p>
         <div class="btn-row">
           <a class="btn btn--light" href="join.html">Open positions</a>
@@ -71,11 +68,10 @@
     </div>
   </section>
 
-  <!-- ===================== ANNOUNCEMENT STRIP ========================
-       Delete this whole <section> if you have nothing to announce.  -->
+  <!-- ===================== ANNOUNCEMENT ============================== -->
   <section class="notice">
     <div class="container notice__inner">
-      <span>We are recruiting PhD students and postdocs for 2026.</span>
+      <span>We are recruiting PhD and Master's students, and postdocs.</span>
       <a href="join.html">See openings →</a>
     </div>
   </section>
@@ -89,74 +85,82 @@
         </div>
         <div class="stack">
           <p class="lead">
-            We are an experimental research group in the Department of Physics
-            at Your University, led by Prof. Your Name. Our laboratory is part
-            of the Your Institute, a joint centre for quantum science.
+            We are an experimental group at the
+            <a href="http://english.iop.cas.cn/">Institute of Physics, Chinese
+            Academy of Sciences</a>, led by Prof. Cheng Chen.
           </p>
           <p>
-            Our work spans quantum simulation, precision measurement and the
-            development of new experimental platforms. We design and build our
-            own apparatus in-house, which means students here work across
-            optics, ultra-high vacuum, electronics, real-time control and
-            scientific software.
+            Our platform is the Rydberg atom array. Laser cooling loads single
+            atoms into optical tweezers, turning each one into an individually
+            addressable qubit; a spatial light modulator generates hundreds to
+            thousands of such tweezers, assembling them into arbitrary
+            two-dimensional geometries. Because a highly excited Rydberg atom
+            interacts strongly with its neighbours, the array becomes a
+            programmable analogue quantum simulator of spin models.
           </p>
           <p>
-            We collaborate closely with theory groups and with other
-            experimental teams in Europe and worldwide. See the
-            <a href="people.html">people page</a> for who is here now and how
-            to get in touch.
+            We build and operate the apparatus ourselves — vacuum system,
+            laser systems, microscope objectives, real-time control and
+            analysis software. Students here work across all of it.
+          </p>
+          <p>
+            Prof. Chen's full profile, including a complete publication list,
+            is on the
+            <a href="https://iop.cas.cn/rcjy/tpyjy/?id=6939">Institute of
+            Physics website</a>.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== RESEARCH THEMES ========================== -->
+  <!-- ===================== RESEARCH ================================= -->
   <section class="section section--alt section--rule" id="research">
     <div class="container">
       <div class="section-head">
         <h2>Research</h2>
-        <p>Four questions drive everything we build in the lab.</p>
+        <p>Four directions, one apparatus.</p>
       </div>
 
       <div class="grid grid--2">
 
         <article class="theme theme--accent">
           <span class="theme__index">01</span>
-          <h3>Quantum simulation with cold atoms</h3>
+          <h3>Programmable Rydberg atom arrays</h3>
           <p>
-            We arrange hundreds of individual atoms in programmable geometries
-            to emulate condensed-matter Hamiltonians that cannot be solved
-            numerically at scale.
+            Assembling more than a thousand single atoms into arbitrary
+            geometries with optical tweezers and spatial light modulators,
+            with individual site addressing and readout.
           </p>
         </article>
 
         <article class="theme theme--accent">
           <span class="theme__index">02</span>
-          <h3>Non-equilibrium dynamics</h3>
+          <h3>Quantum simulation of dipolar XY models</h3>
           <p>
-            How does a quantum many-body system thermalise — or fail to?
-            We track real-time evolution after a sudden quench and look for
-            signatures of pre-thermal and glassy behaviour.
+            Using dipole–dipole interactions between Rydberg atoms to realise
+            two-dimensional quantum magnets, and to measure their phase
+            diagram, correlations and elementary excitations.
           </p>
         </article>
 
         <article class="theme theme--accent">
           <span class="theme__index">03</span>
-          <h3>Precision spectroscopy</h3>
+          <h3>Spin squeezing &amp; quantum metrology</h3>
           <p>
-            Narrow-line spectroscopy of trapped ions and molecules, aimed at
-            tests of fundamental physics and at new frequency standards.
+            Generating scalable spin-squeezed states in dipolar arrays as a
+            resource for entanglement-enhanced sensing beyond the standard
+            quantum limit.
           </p>
         </article>
 
         <article class="theme theme--accent">
           <span class="theme__index">04</span>
-          <h3>Machine learning for experiments</h3>
+          <h3>Doped antiferromagnets &amp; topology</h3>
           <p>
-            Learned models that prepare, stabilise and read out quantum states
-            faster than hand-tuned protocols — and that help us understand the
-            data we collect.
+            Exploring doped quantum antiferromagnets, fractional Chern
+            insulators and other strongly correlated phases in laser-addressed
+            dipolar arrays.
           </p>
         </article>
 
@@ -164,62 +168,108 @@
     </div>
   </section>
 
+  <!-- ===================== HIGHLIGHTS =============================== -->
+  <section class="section section--rule" id="highlights">
+    <div class="container">
+      <div class="section-head">
+        <h2>Recent highlights</h2>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card">
+          <h3>Fractional Chern insulators</h3>
+          <p>
+            Proposing a route to fractional Chern insulators in laser-addressed
+            dipolar Rydberg arrays, where synthetic gauge fields and strong
+            interactions coexist.
+          </p>
+          <p style="margin-top:0.6rem;font-size:0.8125rem;color:var(--color-muted)">arXiv:2611.35057 (2026)</p>
+        </article>
+
+        <article class="card">
+          <h3>Electron spin interactions</h3>
+          <p>
+            Observing the magnetic interaction between Rydberg atoms that
+            arises from spin–orbit coupling combined with dipole–dipole
+            coupling, and verifying its dependence on interatomic distance.
+          </p>
+          <p style="margin-top:0.6rem;font-size:0.8125rem;color:var(--color-muted)">arXiv:2608.23711 (2026)</p>
+        </article>
+
+        <article class="card">
+          <h3>Doped quantum antiferromagnet</h3>
+          <p>
+            Realising a doped quantum antiferromagnet in a Rydberg tweezer
+            array — a dopant moving through a quantum magnet, tracked
+            site by site.
+          </p>
+          <p style="margin-top:0.6rem;font-size:0.8125rem;color:var(--color-muted)">Nature 644, 889–895 (2025)</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== SELECTED PUBLICATIONS ==================== -->
-  <section class="section section--rule" id="selected">
+  <section class="section section--alt section--rule" id="selected">
     <div class="container">
       <div class="section-head">
         <h2>Selected publications</h2>
-        <p>A longer list is on the <a href="publications.html">publications page</a>.</p>
+        <p>The complete list is on the <a href="publications.html">publications page</a>.</p>
       </div>
 
       <ul class="pub-list">
         <li class="pub">
-          <p class="pub__title">Observation of anomalous transport in a two-dimensional quantum magnet</p>
-          <p class="pub__authors">A. Author, B. Author, <strong>Your Name</strong></p>
-          <p class="pub__venue"><em>Nature Physics</em> <strong>21</strong>, 431–438 (2025)</p>
+          <p class="pub__title">Realization of a doped quantum antiferromagnet in a Rydberg tweezer array</p>
+          <p class="pub__authors">M. Qiao<sup>*†</sup>, G. Emperauger<sup>*</sup>, <strong>C. Chen</strong><sup>*</sup>, L. Homeier<sup>*</sup>, S. Hollerith<sup>*</sup>, G. Bornet, R. Martin, B. Gély, L. Klein, D. Barredo, S. Geier, N.-C. Chiu, F. Grusdt, A. Bohrdt, T. Lahaye, A. Browaeys<sup>†</sup></p>
+          <p class="pub__venue"><em>Nature</em> <strong>644</strong>, 889–895 (2025)</p>
           <div class="pub__links">
-            <a href="#">Journal</a>
-            <a href="#">arXiv</a>
+            <a href="https://www.nature.com/articles/s41586-025-09377-1">Journal</a>
+            <a href="https://arxiv.org/abs/2501.08233">arXiv</a>
           </div>
         </li>
+
         <li class="pub">
-          <p class="pub__title">Real-time control of a programmable atom array with reinforcement learning</p>
-          <p class="pub__authors">C. Student, <strong>Your Name</strong></p>
-          <p class="pub__venue"><em>Physical Review Letters</em> <strong>133</strong>, 120601 (2024)</p>
+          <p class="pub__title">Spectroscopy of elementary excitations from quench dynamics in a dipolar XY Rydberg simulator</p>
+          <p class="pub__authors"><strong>C. Chen</strong><sup>*†</sup>, G. Emperauger<sup>*</sup>, G. Bornet<sup>*</sup>, F. Caleca<sup>*</sup>, B. Gély, M. Bintz, S. Chatterjee, V. Liu, D. Barredo, N. Y. Yao, T. Lahaye, F. Mezzacapo, T. Roscilde, A. Browaeys<sup>†</sup></p>
+          <p class="pub__venue"><em>Science</em> <strong>389</strong>, 483–487 (2025)</p>
           <div class="pub__links">
-            <a href="#">Journal</a>
-            <a href="#">arXiv</a>
-            <a href="#">Code</a>
+            <a href="https://www.science.org/doi/10.1126/science.adn0618">Journal</a>
+            <a href="https://arxiv.org/abs/2401.12055">arXiv</a>
           </div>
         </li>
+
         <li class="pub">
-          <p class="pub__title">Sub-kilohertz spectroscopy of a single trapped molecular ion</p>
-          <p class="pub__authors">D. Collaborator, <strong>Your Name</strong>, E. Collaborator</p>
-          <p class="pub__venue"><em>Physical Review X</em> <strong>14</strong>, 021045 (2024)</p>
+          <p class="pub__title">Continuous symmetry breaking in a two-dimensional Rydberg array</p>
+          <p class="pub__authors"><strong>C. Chen</strong><sup>*</sup>, G. Bornet<sup>*</sup>, M. Bintz<sup>*</sup>, G. Emperauger<sup>*</sup>, L. Leclerc, V. S. Liu, P. Scholl, D. Barredo, J. Hauschild, S. Chatterjee, M. Schuler, A. M. Läuchli, M. P. Zaletel, T. Lahaye, N. Y. Yao, A. Browaeys<sup>†</sup></p>
+          <p class="pub__venue"><em>Nature</em> <strong>616</strong>, 691–695 (2023)</p>
           <div class="pub__links">
-            <a href="#">Journal</a>
-            <a href="#">arXiv</a>
+            <a href="https://www.nature.com/articles/s41586-023-05859-2">Journal</a>
+            <a href="https://arxiv.org/abs/2207.12930">arXiv</a>
           </div>
         </li>
       </ul>
+
+      <p style="margin-top:1.5rem;font-size:0.8125rem;color:var(--color-muted)">
+        <sup>*</sup>equal contribution &nbsp;·&nbsp; <sup>†</sup>corresponding author
+      </p>
     </div>
   </section>
 
   <!-- ===================== JOIN CTA ================================= -->
-  <section class="section section--tint section--rule">
+  <section class="section section--rule">
     <div class="container">
       <div class="split">
         <div><h2>Work with us</h2></div>
         <div class="stack">
           <p>
-            We have funded positions for PhD students and postdocs, and we
-            welcome applications from physicists, engineers and computer
-            scientists. Curiosity and willingness to build things matter more
-            than a specific background.
+            We welcome PhD and Master's students, joint-training students,
+            undergraduates looking for a research project, and postdocs.
+            Curiosity and a willingness to build things matter more than a
+            specific background.
           </p>
           <div class="btn-row">
             <a class="btn" href="join.html">Open positions</a>
-            <a class="btn btn--ghost" href="mailto:your.name@university.edu">Email the PI</a>
+            <a class="btn btn--ghost" href="mailto:cheng.chen@iphy.ac.cn">Email the PI</a>
           </div>
         </div>
       </div>
@@ -228,22 +278,23 @@
 
 </main>
 
-<!-- ===================== FOOTER (identical on every page) ============= -->
+<!-- ===================== FOOTER ====================================== -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-inner">
 
       <div>
         <h4>Contact</h4>
-        <p>Group Name, Department of Physics</p>
-        <p>Your University, Street Address, City, Country</p>
-        <p><a href="mailto:your.name@university.edu">your.name@university.edu</a></p>
+        <p>Rydberg Atom Arrays Group</p>
+        <p>Institute of Physics, Chinese Academy of Sciences</p>
+        <p>No. 8 South Third Street, Zhongguancun, Beijing 100190, China</p>
+        <p><a href="mailto:cheng.chen@iphy.ac.cn">cheng.chen@iphy.ac.cn</a></p>
       </div>
 
       <div>
         <h4>Pages</h4>
         <ul class="footer-links">
-          <li><a href="./">Research</a></li>
+          <li><a href="./">Home</a></li>
           <li><a href="people.html">People</a></li>
           <li><a href="publications.html">Publications</a></li>
           <li><a href="join.html">Join us</a></li>
@@ -253,23 +304,23 @@
       <div>
         <h4>Elsewhere</h4>
         <ul class="footer-links">
-          <li><a href="#">Google Scholar</a></li>
-          <li><a href="#">ORCID</a></li>
-          <li><a href="#">GitHub</a></li>
-          <li><a href="#">University profile</a></li>
+          <li><a href="https://iop.cas.cn/rcjy/tpyjy/?id=6939">IOP profile</a></li>
+          <li><a href="https://scholar.google.com/">Google Scholar</a></li>
+          <li><a href="https://orcid.org/">ORCID</a></li>
+          <li><a href="https://arxiv.org/a/chen_c_1">arXiv</a></li>
         </ul>
       </div>
 
     </div>
 
     <div class="footer-bottom">
-      <span>&copy; <span id="year">2025</span> Group Name. All rights reserved.</span>
-      <span>Last updated <time datetime="2025-01-01">January 2025</time></span>
+      <span>&copy; <span id="year">2026</span> Rydberg Atom Arrays Group, Institute of Physics CAS.</span>
+      <span>Last updated <time datetime="2026-01-01">January 2026</time></span>
     </div>
   </div>
 </footer>
 
-<script src="assets/main.js?v=1" defer></script>
+<script src="assets/main.js?v=2" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

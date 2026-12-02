@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Replace USERNAME and REPOSITORY with your GitHub account and repo name,
-     then update the <lastmod> dates when you change a page. -->
+<!-- Update the <lastmod> dates when you make real content changes. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://USERNAME.github.io/REPOSITORY/</loc>
-    <lastmod>2025-01-01</lastmod>
+    <loc>https://chengphysics.github.io/Group-Website/</loc>
+    <lastmod>2026-01-01</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://USERNAME.github.io/REPOSITORY/people.html</loc>
-    <lastmod>2025-01-01</lastmod>
+    <loc>https://chengphysics.github.io/Group-Website/people.html</loc>
+    <lastmod>2026-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://USERNAME.github.io/REPOSITORY/publications.html</loc>
-    <lastmod>2025-01-01</lastmod>
+    <loc>https://chengphysics.github.io/Group-Website/publications.html</loc>
+    <lastmod>2026-01-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://USERNAME.github.io/REPOSITORY/join.html</loc>
-    <lastmod>2025-01-01</lastmod>
+    <loc>https://chengphysics.github.io/Group-Website/join.html</loc>
+    <lastmod>2026-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

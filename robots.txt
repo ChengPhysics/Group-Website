@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Replace with your real address once GitHub Pages gives you one.
-Sitemap: https://USERNAME.github.io/REPOSITORY/sitemap.xml
+Sitemap: https://chengphysics.github.io/Group-Website/sitemap.xml
