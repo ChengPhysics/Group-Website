@@ -160,12 +160,12 @@ Open `assets/style.css`. The first section defines the entire palette:
 
 ```css
 :root {
-  --color-accent:      #cf1322;   /* Chinese red: links, rules, highlights */
-  --color-accent-dark: #a81e1e;   /* link hover + announcement strip       */
-  --color-accent-soft: #fbeaea;   /* tinted panels                         */
-  --color-ink:         #0f172a;   /* headings                              */
-  --color-body:        #4a4a4a;   /* paragraph text                        */
-  --color-bg-alt:      #fafafa;   /* alternating band grey                 */
+  --color-accent:      #b3242b;   /* deep crimson: links, rules, highlights */
+  --color-accent-dark: #8f1c22;   /* link hover + announcement strip        */
+  --color-accent-soft: #f7e9ea;   /* tinted panels                          */
+  --color-ink:         #0f172a;   /* headings                               */
+  --color-body:        #4a4a4a;   /* paragraph text                         */
+  --color-bg-alt:      #fafafa;   /* alternating band grey                  */
 }
 ```
 
@@ -173,13 +173,30 @@ Change `--color-accent` and the whole site re-brands: buttons, underlines,
 publication rules, the eyebrow labels. Keep to one accent colour — that
 restraint is what makes the design look calm.
 
-**Two reds, on purpose.** `--color-accent` is the bright Chinese red used for
-text, rules and button hovers. `--color-accent-dark` is a darker shade used
-wherever white text sits *on* the colour (the announcement strip) and for link
-hover states. Bright reds lose contrast fast: white on `#cf1322` scores 5.6:1,
-which passes WCAG AA, but anything brighter than roughly `#dc2626` starts to
-fail. If you brighten the accent further, send the announcement strip's
-background to an even darker red to compensate.
+**Two reds, on purpose.** `--color-accent` is the main red, used for text,
+rules and button hovers. `--color-accent-dark` is a darker shade used wherever
+white text sits *on* the colour (the announcement strip) and for link hover
+states.
+
+**If the red feels too harsh, lower the saturation rather than the lightness.**
+A bright primary red reads as loud mainly because it is highly saturated. This
+palette deliberately sits at 67% saturation instead of the ~83% a "Chinese
+red" such as `#cf1322` uses, which calms it without losing the colour — and
+contrast went *up* (5.6:1 → 6.6:1) rather than down.
+
+Rough guide for picking your own:
+
+| Colour | Feel | Contrast on white |
+| --- | --- | --- |
+| `#cf1322` | bright, alert-like — too loud for a calm layout | 5.6:1 |
+| `#b3242b` | **current**: deep crimson, still clearly red | 6.6:1 |
+| `#a8322a` | brick, slightly warm/orange, good against navy | 6.7:1 |
+| `#8e2430` | burgundy, purple-leaning, formal | 8.6:1 |
+| `#8c1d1d` | maroon, almost no orange, most sober | 9.1:1 |
+
+Anything lighter than about 4.5:1 fails WCAG AA, and because the announcement
+strip puts white text *on* the accent colour, a too-light red makes that line
+unreadable. Check a candidate with any contrast checker before committing it.
 
 ### 3.6 Making the publication list bigger or smaller
 

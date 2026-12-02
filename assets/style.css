@@ -10,12 +10,13 @@
    -------------------------------------------------------------------------- */
 :root {
   /* Colours. These five values are the entire palette.
-     Chinese red. Both the accent and the dark accent clear WCAG AA (>= 4.5:1)
-     against white, so they are safe as text colour AND as a background under
-     white text. */
-  --color-accent:        #cf1322;   /* Chinese red: links, rules, highlights */
-  --color-accent-dark:   #a81e1e;   /* link hover + announcement strip       */
-  --color-accent-soft:   #fbeaea;   /* soft tinted panels                    */
+     Deep crimson, not a bright primary red: lower saturation reads as calmer
+     at the same visual weight, and the measured contrast goes UP rather than
+     down. Both accents clear WCAG AA (>= 4.5:1) against white, so they are
+     safe as text colour AND as a background under white text. */
+  --color-accent:        #b3242b;   /* deep crimson: links, rules, highlights */
+  --color-accent-dark:   #8f1c22;   /* link hover + announcement strip       */
+  --color-accent-soft:   #f7e9ea;   /* soft tinted panels                    */
   --color-ink:           #0f172a;   /* headings, darkest text              */
   --color-body:          #4a4a4a;   /* paragraph text                      */
 
@@ -315,7 +316,7 @@ hr {
   overflow: hidden;
   /* Swap this for your own photo, e.g.  background-image: url("img/hero.jpg"); */
   background-image: var(--color-hero-overlay),
-    radial-gradient(1100px 520px at 78% 18%, rgba(207, 19, 34, 0.30), transparent 60%),
+    radial-gradient(1100px 520px at 78% 18%, rgba(179, 36, 43, 0.30), transparent 60%),
     linear-gradient(135deg, #101a33 0%, #0f172a 55%, #1b2438 100%);
   background-size: cover;
   background-position: center;
