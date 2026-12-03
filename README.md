@@ -1,4 +1,4 @@
-# Rydberg Atom Arrays Group — website
+# Atom Array Group@IOP | Chen Lab — website
 
 Live at <https://chengphysics.github.io/Group-Website/>
 
