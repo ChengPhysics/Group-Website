@@ -453,20 +453,20 @@ hr {
      container. With `1fr 2fr` the column was 384px wide while the picture
      rendered at 190px, so ~194px of empty space sat between the two — the
      "big gap" on the People page. The text column now takes all the rest. */
-  grid-template-columns: clamp(90px, 10vw, 112px) minmax(0, 1fr);
+  grid-template-columns: clamp(86px, 9.5vw, 106px) minmax(0, 1fr);
   /* Half the previous gap (was clamp(1.5rem, 4vw, 3rem)). */
   gap: clamp(0.75rem, 2vw, 1.5rem);
   align-items: start;
   padding-block: clamp(2rem, 4vw, 3rem);
 }
 .person + .person { border-top: 1px solid var(--color-line); }
-/* The PI's portrait is capped separately so it stays close in size to the
-   member cards in the grid below (see .member__photo): the column is 112px
-   but the image is held to 112px too, rather than stretching to fill it. */
+/* The PI's portrait: 106x141px against the member cards' 96x128px — exactly
+   10% wider, and the same 3:4 frame. The grid column below matches this width
+   so the picture neither stretches nor leaves dead space beside it. */
 .person__photo {
   width: 100%;
-  max-width: 112px;
-  aspect-ratio: 4 / 5;
+  max-width: 106px;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: var(--radius);
   background: var(--color-bg-alt);
@@ -479,6 +479,12 @@ hr {
   font-size: 0.8125rem;
 }
 .person__role { color: var(--color-accent-dark); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.75rem; }
+/* Contact details under the PI's name: one aligned row each, so the email
+   address, IOP profile and Google Scholar line up. colons keep the labels
+   apart without a table. */
+.person__contact { display: grid; gap: 0.3rem; justify-items: start; }
+.person__contact a { font-size: 0.9375rem; }
+.person__contact a[href^="mailto:"]::before { content: "Email: "; color: var(--color-muted); }
 .person h2 { margin-bottom: 0.35rem; }
 .person__links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; font-size: 0.9375rem; }
 
@@ -930,7 +936,7 @@ a.news-item__figure:hover img { border-color: var(--color-accent); }
   .nav a:last-child { border-bottom: 0; }
 
   .split, .person, .grid--2, .grid--3 { grid-template-columns: 1fr; }
-  .person__photo { max-width: 260px; }
+  .person__photo { max-width: 200px; }
   .member-list li { grid-template-columns: 1fr; gap: 0.15rem; }
 }
 
