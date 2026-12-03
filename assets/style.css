@@ -723,9 +723,9 @@ hr {
    The min() keeps the list from overflowing a window narrower than the row. */
 .news-body {
   /* The row is capped at the viewport so the text and the picture are always on
-     screen together, and at 1366px so the text column does not grow without
+     screen together, and at 1230px so the text column does not grow without
      limit on a very wide monitor. With the 2:1 split below, that puts the
-     picture at about 447px and the text at about 895px — both comfortably
+     picture at about 402px and the text at about 804px — both comfortably
      readable, and neither one pushing the other off-screen.
 
      Earlier attempts widened the row past the container (to 1.395x) to reach a
@@ -733,7 +733,7 @@ hr {
      the text column swallowed the whole viewport, so the page looked
      unchanged. */
   width: 100%;
-  max-width: min(100vw, 1366px);
+  max-width: min(100vw, 1230px);
 }
 
 .news-item {
