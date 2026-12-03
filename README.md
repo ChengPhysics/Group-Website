@@ -94,23 +94,72 @@ what still needs your attention.
 Create an `img/` folder and drop your files in it. The pages currently expect:
 
 ```
-img/chen.jpg        portrait of the PI        (4:5 ratio crops best, e.g. 800×1000)
-img/postdoc.jpg     portrait of a postdoc
-img/phd1.jpg        portrait of a student
-img/phd2.jpg
+img/chen.jpg                portrait of the PI           (4:5 crops best, e.g. 800×1000)
+img/people/postdoc.jpg      portrait of a postdoc        (3:4)
+img/people/phd1.jpg         portrait of a PhD student    (3:4)
+img/people/phd2.jpg
+img/people/master1.jpg
+img/people/intern1.jpg
+img/news/fci.png            screenshot for a news item
+img/news/spin.png
+img/news/antiferromagnet.png
 ```
 
-Then replace the placeholder blocks in `people.html`. Find this line:
+Then replace the placeholder block in `people/index.html`:
 
 ```html
-<div class="person__photo person__photo--placeholder">img/chen.jpg</div>
+<div class="member__photo member__photo--placeholder">img/people/postdoc.jpg</div>
 ```
 
-and replace it with:
+with a real image — note the `../` because the page sits one level down:
 
 ```html
-<img class="person__photo" src="img/chen.jpg" alt="Portrait of Prof. Cheng Chen">
+<img class="member__photo" src="../img/people/postdoc.jpg" alt="Portrait of Jane Doe">
 ```
+
+Always keep the `alt` text — it is what screen readers announce, and it is
+what shows if the image fails to load. The card portraits are 3:4; the PI's
+portrait is 4:5.
+
+### 3.2b Adding a person, or a new category
+
+`people/index.html` is organised by category. Each category is one heading
+plus one grid:
+
+```html
+<h2 class="cat">PhD students</h2>
+<div class="people-grid">
+
+  <article class="member">
+    <img class="member__photo" src="../img/people/jane.jpg" alt="Portrait of Jane Doe">
+    <div>
+      <h3 class="member__name"><span class="member__degree">Dr.</span> Jane Doe</h3>
+      <p class="member__role">PhD · since 2025</p>
+      <p class="tags"><span class="tag">Spin squeezing</span></p>
+      <p class="member__note">One line about what she works on.</p>
+      <p class="member__links"><a href="mailto:jane@iphy.ac.cn">Email</a></p>
+    </div>
+  </article>
+
+</div>
+```
+
+- **Add a person** — copy one whole `<article class="member">` block into the
+  right category's grid.
+- **Add a category** — copy an `<h2 class="cat">` line plus its
+  `<div class="people-grid">…</div>` wrapper.
+- **Delete a category** — remove the heading *and* its grid. An empty heading
+  looks worse than no heading.
+- The layout is `repeat(auto-fill, minmax(270px, 1fr))`, so it reflows by
+  itself: 4 cards per row on a wide screen, 2 on a tablet, 1 on a phone.
+  You never need to say how many go in a row.
+- `<span class="member__degree">` is optional — use it for `Dr.` / `Prof.`
+  and it is rendered in muted grey before the name.
+- `<p class="tags">` and `<p class="member__links">` are both optional; drop
+  whichever you do not need.
+
+The PI is deliberately **not** a card: he gets a full-width profile with the
+education and career table, because that is the entry visitors actually read.
 
 Always keep the `alt` text — it is what screen readers announce, and it is
 what shows if the image fails to load.

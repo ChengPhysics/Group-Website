@@ -13,7 +13,7 @@
 
 <title>People — Rydberg Atom Arrays Group</title>
 <meta name="description" content="Prof. Cheng Chen and the members of the Rydberg Atom Arrays Group at the Institute of Physics, Chinese Academy of Sciences.">
-<link rel="canonical" href="https://chengphysics.github.io/Group-Website/people.html">
+<link rel="canonical" href="https://chengphysics.github.io/Group-Website/people/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,21 +57,22 @@
     </div>
   </section>
 
-  <!-- ===================== PRINCIPAL INVESTIGATOR ==================== -->
-  <section class="section section--tight section--alt section--rule">
+  <!-- ===================== PRINCIPAL INVESTIGATOR ====================
+       The PI gets a full-width profile rather than a card: it is the one
+       entry visitors actually read. Everyone else is a card in a grid below.
+       ================================================================= -->
+  <section class="section section--alt section--rule">
     <div class="container">
+      <h2 class="cat">Principal Investigator</h2>
 
       <article class="person">
         <div>
-          <!-- 其余成员的照片：把对应的占位 div 换成
-               <img class="person__photo" src="../img/people/postdoc.jpg" alt="Portrait of …">
-               文件放到 img/people/ 目录。alt 文字必填。 -->
           <img class="person__photo" src="../img/chen.jpg" alt="Portrait of Prof. Cheng Chen">
         </div>
 
         <div>
-          <h2>Prof. Cheng Chen</h2>
-          <p class="person__role">Principal Investigator · Special Research Fellow (特聘研究员)</p>
+          <h3 style="font-size:1.5rem;margin-bottom:0.25rem">Prof. Cheng Chen</h3>
+          <p class="person__role">Special Research Fellow (特聘研究员) · Institute of Physics, CAS</p>
 
           <div class="stack">
             <p>
@@ -84,15 +85,22 @@
               Technology of China in 2015.
             </p>
             <p>
-              His research builds Rydberg atom array quantum simulators — individual atoms held in optical tweezers and arranged with
+              His research builds Rydberg atom array quantum simulators —
+              individual atoms held in optical tweezers and arranged with
               spatial light modulators — to study quantum magnetism, spin
               squeezing and non-equilibrium quantum many-body dynamics.
             </p>
           </div>
 
-          <h3 style="margin-top:1.75rem;margin-bottom:0.75rem;font-size:1rem">Education &amp; career</h3>
+          <p class="tags">
+            <a class="tag" href="../#research">Rydberg arrays</a>
+            <a class="tag" href="../#research">Dipolar XY models</a>
+            <a class="tag" href="../#research">Spin squeezing</a>
+          </p>
+
+          <h4 style="margin:1.25rem 0 0.5rem;font-size:0.9375rem">Education &amp; career</h4>
           <ul class="member-list" style="margin-top:0">
-            <li><strong>2024 – present</strong><span>Special Research Fellow, Institute of Physics, Chinese Academy of Sciences</span></li>
+            <li><strong>2024 – present</strong><span>Special Research Fellow, Institute of Physics, CAS</span></li>
             <li><strong>2021 – 2024</strong><span>Postdoc, Institut d'Optique Graduate School, France</span></li>
             <li><strong>2015 – 2021</strong><span>PhD in Physics, Tsinghua University</span></li>
             <li><strong>2011 – 2015</strong><span>B.Sc. in Physics, USTC</span></li>
@@ -110,83 +118,111 @@
     </div>
   </section>
 
-  <!-- ===================== GROUP MEMBERS ============================
-       Everything below is a placeholder. Replace the names, roles and
-       descriptions with your real members, and delete the blocks you do
-       not need. An empty section looks worse than no section.
-       ================================================================ -->
+  <!-- ===================== GROUP MEMBERS =============================
+       One <h2 class="cat"> per category, then a <div class="people-grid">
+       holding one <article class="member"> per person.
+
+       Everything below is a PLACEHOLDER apart from the PI. Replace the names,
+       roles and notes with your real members, and delete any category you do
+       not need — an empty heading looks worse than no heading.
+
+       To add a person, copy one whole <article class="member"> block.
+       To add a category, copy an <h2 class="cat"> plus its grid wrapper.
+       ================================================================= -->
   <section class="section section--rule">
     <div class="container">
-      <div class="section-head">
-        <h2>Group members</h2>
-        <p>
-          Placeholder entries — replace with your real members, or delete this
-          whole section until the group grows.
-        </p>
+
+      <h2 class="cat">Postdoctoral researchers</h2>
+      <div class="people-grid">
+
+        <article class="member">
+          <div class="member__photo member__photo--placeholder">img/people/postdoc.jpg</div>
+          <div>
+            <h3 class="member__name"><span class="member__degree">Dr.</span> Postdoc Name</h3>
+            <p class="member__role">Postdoc · since 2025</p>
+            <p class="tags"><span class="tag">Optical addressing</span></p>
+            <p class="member__note">
+              Works on the tweezer apparatus, with a focus on optical
+              addressing and single-site readout.
+            </p>
+            <p class="member__links"><a href="mailto:postdoc@iphy.ac.cn">Email</a></p>
+          </div>
+        </article>
+
       </div>
 
-      <article class="person">
-        <div><div class="person__photo person__photo--placeholder">img/postdoc.jpg</div></div>
-        <div>
-          <h3 style="font-size:1.5rem">Postdoc Name</h3>
-          <p class="person__role">Postdoctoral researcher · since 2025</p>
-          <p>
-            Works on the tweezer apparatus, with a focus on optical addressing
-            and single-site readout.
-          </p>
-          <div class="person__links">
-            <a href="mailto:postdoc@iphy.ac.cn">Email</a>
+      <h2 class="cat">PhD students</h2>
+      <div class="people-grid">
+
+        <article class="member">
+          <div class="member__photo member__photo--placeholder">img/people/phd1.jpg</div>
+          <div>
+            <h3 class="member__name">PhD Student Name</h3>
+            <p class="member__role">PhD · since 2024</p>
+            <p class="tags"><span class="tag">Quantum dynamics</span></p>
+            <p class="member__note">
+              Builds the real-time control and feedback layer, and studies
+              quench dynamics in dipolar arrays.
+            </p>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article class="person">
-        <div><div class="person__photo person__photo--placeholder">img/phd1.jpg</div></div>
-        <div>
-          <h3 style="font-size:1.5rem">PhD Student Name</h3>
-          <p class="person__role">PhD student · since 2024</p>
-          <p>
-            Builds the real-time control and feedback layer, and studies
-            quench dynamics in dipolar arrays.
-          </p>
-        </div>
-      </article>
+        <article class="member">
+          <div class="member__photo member__photo--placeholder">img/people/phd2.jpg</div>
+          <div>
+            <h3 class="member__name">PhD Student Name</h3>
+            <p class="member__role">PhD · since 2025</p>
+            <p class="tags"><span class="tag">Topological phases</span></p>
+            <p class="member__note">
+              Works on laser-addressed arrays and topological phases.
+            </p>
+          </div>
+        </article>
 
-      <article class="person">
-        <div><div class="person__photo person__photo--placeholder">img/phd2.jpg</div></div>
-        <div>
-          <h3 style="font-size:1.5rem">PhD Student Name</h3>
-          <p class="person__role">PhD student · since 2025</p>
-          <p>
-            Works on laser-addressed arrays and topological phases.
-          </p>
-        </div>
-      </article>
+      </div>
+
+      <h2 class="cat">Master's students</h2>
+      <div class="people-grid">
+
+        <article class="member">
+          <div class="member__photo member__photo--placeholder">img/people/master1.jpg</div>
+          <div>
+            <h3 class="member__name">Student Name</h3>
+            <p class="member__role">M.Sc. thesis · since 2025</p>
+            <p class="member__note">
+              Replace with the real project title and a one-line description.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <h2 class="cat">Internships</h2>
+      <div class="people-grid">
+
+        <article class="member">
+          <div class="member__photo member__photo--placeholder">img/people/intern1.jpg</div>
+          <div>
+            <h3 class="member__name">Student Name</h3>
+            <p class="member__role">Research internship · since 2025</p>
+            <p class="member__note">
+              Undergraduate or visiting student project.
+            </p>
+          </div>
+        </article>
+
+      </div>
 
     </div>
   </section>
 
-  <!-- ===================== COMPACT LISTS ============================ -->
+  <!-- ===================== ALUMNI ==================================== -->
   <section class="section section--alt section--rule">
     <div class="container">
-      <div class="grid grid--2">
-
-        <div>
-          <h2 style="font-size:1.5rem">Master's &amp; undergraduate students</h2>
-          <ul class="member-list">
-            <li><strong>Student Name</strong><span>M.Sc. thesis · since 2025</span></li>
-            <li><strong>Student Name</strong><span>Undergraduate project · since 2025</span></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 style="font-size:1.5rem">Alumni</h2>
-          <ul class="member-list">
-            <li><strong>Former Member</strong><span>Role · years · now at </span></li>
-          </ul>
-        </div>
-
-      </div>
+      <h2 class="cat">Alumni</h2>
+      <ul class="member-list">
+        <li><strong>Former Member</strong><span>Role · years · now at …</span></li>
+      </ul>
     </div>
   </section>
 
