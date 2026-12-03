@@ -33,3 +33,7 @@ incoming/*.PNG
 # Pillow wheel and its unpacked copy.
 .wheels/
 .orig/
+
+# Full-resolution originals kept aside for re-cropping. The site only needs the
+# resized copies in img/people/, so these must not be committed.
+img/people/photo/
