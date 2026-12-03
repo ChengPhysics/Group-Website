@@ -164,6 +164,58 @@ education and career table, because that is the entry visitors actually read.
 Always keep the `alt` text — it is what screen readers announce, and it is
 what shows if the image fails to load.
 
+### 3.2c Preparing portrait photos
+
+Photos straight from a camera are far larger than the page can use: the card
+frame is 96x128 CSS pixels, so a 1989x2188 original is roughly 350x more
+resolution than anything a visitor will see. Two helper scripts live in
+`tools/`:
+
+```
+tools/crop_people.py    crop every photo in img/people/ to 3:4 and compress it
+tools/preview.py        print an image as ASCII, to check framing without a GUI
+```
+
+Both need Pillow, which is not installed system-wide (pip cannot reach PyPI from
+some restricted environments). Either install it normally —
+
+```powershell
+python -m pip install Pillow
+```
+
+— or, if pip is blocked, download the wheel with Node and unpack it:
+
+```powershell
+# adjust the filename to match your Python version (cp314 = Python 3.14)
+node -e "fetch('https://pypi.org/pypi/Pillow/json').then(r=>r.json()).then(j=>{const u=j.urls.find(x=>/cp314-cp314-win_amd64\.whl$/.test(x.filename));return fetch(u.url)}).then(r=>r.arrayBuffer()).then(b=>require('fs').writeFileSync('.wheels/pillow.zip',Buffer.from(b)))"
+Expand-Archive .wheels/pillow.zip .pillibs -Force
+```
+
+Then run it with `PYTHONPATH` pointing at that folder:
+
+```powershell
+$env:PYTHONPATH = "$PWD\.pillibs"
+python tools/crop_people.py            # writes to img/people/_new/
+python tools/crop_people.py --dry       # report only, writes nothing
+```
+
+**The script writes to `img/people/_new/` and never overwrites its input.**
+That is deliberate: running a crop in place twice silently crops the already
+cropped file, which ruins the framing. Check `_new/` (with `tools/preview.py`
+if you have no image viewer), then copy over:
+
+```powershell
+Copy-Item "img/people/_new\*" "img/people\" -Force
+```
+
+Targets: `320x427` (3:4) at quality 82, which is about 2x the largest size the
+card ever renders. The crop is centred, matching what the browser's
+`object-fit: cover` was doing anyway — so the framing does not change, only the
+file size. Set `--focus 0.3` to bias the crop upwards if a subject's head sits
+high in the frame.
+
+---
+
 ### 3.3 Put a real photo behind the hero
 
 In `assets/style.css`, find the `.hero` rule and set your own background.
