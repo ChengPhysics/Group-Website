@@ -720,12 +720,23 @@ hr {
 
 .news-item {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Three columns: text on the left spanning two, pictures on the right.
+     An entry with two pictures gives the second picture its own column,
+     which makes the right-hand band a third wider overall. */
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: clamp(1rem, 2vw, 1.5rem);
   align-items: start;
   padding-block: 1rem;
   border-bottom: 1px solid var(--color-line);
 }
+/* Text takes the first column always. */
+.news-item > :first-child { grid-column: 1 / 2; }
+/* One picture -> the right column. Two pictures -> the last two columns. */
+.news-item > .news-item__figure { grid-column: 2 / 3; }
+.news-item > .news-item__figure:nth-last-child(2) { grid-column: 2 / 3; }
+.news-item > .news-item__figure:last-child:nth-child(3) { grid-column: 3 / 4; }
+/* An entry with no picture lets its text use the full width. */
+.news-item > :first-child:last-child { grid-column: 1 / -1; }
 /* Text occupies columns 1-2; the picture sits in column 3. */
 .news-item > :first-child { grid-column: 1 / 3; }
 .news-item > .news-item__figure { grid-column: 3 / 4; }
@@ -754,7 +765,10 @@ hr {
   margin: 0;
   display: block;
 }
-.news-item__figure img {
+/* Matches both <a class="news-item__figure"><img></a> and a bare
+   <img class="news-item__figure">. */
+.news-item__figure img,
+img.news-item__figure {
   display: block;
   width: 100%;
   height: auto;
@@ -762,7 +776,8 @@ hr {
   border-radius: var(--radius);
   background: var(--color-bg-alt);
 }
-.news-item__figure:hover img { border-color: var(--color-accent); }
+.news-item__figure:hover img,
+a.news-item__figure:hover img { border-color: var(--color-accent); }
 
 .news-item__figure--placeholder {
   display: grid;
@@ -781,8 +796,10 @@ hr {
 @media (max-width: 760px) {
   .news-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .news-item > :first-child,
-  .news-item > .news-item__figure { grid-column: 1 / -1; }
-  .news-item__figure { max-width: 22rem; }
+  .news-item > .news-item__figure,
+  .news-item > .news-item__figure:last-child:nth-child(3) { grid-column: 1 / -1; }
+  .news-item__figure,
+  img.news-item__figure { max-width: 22rem; }
 }
 
 .pub__tag {

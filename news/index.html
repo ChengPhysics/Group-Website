@@ -12,13 +12,13 @@
 <meta name="theme-color" content="#0f172a">
 
 <title>News — Atom Array Group@IOP | Chen Lab</title>
-<meta name="description" content="Group news, new results, talks and conference activity from the Atom Array Group@IOP | Chen Lab at the Institute of Physics, Chinese Academy of Sciences.">
-<link rel="canonical" href="https://chengphysics.github.io/Group-Website/news.html">
+<meta name="description" content="Lab news from Atom Array Group@IOP — building the IAQMEP and AQPU apparatus, first cold atoms, first single atoms in tweezers, new members and new results.">
+<link rel="canonical" href="https://chengphysics.github.io/Group-Website/news/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v24">
+<link rel="stylesheet" href="../assets/style.css?v29">
 </head>
 
 <body>
@@ -49,19 +49,17 @@
       <div class="section-head">
         <span class="eyebrow">News</span>
         <h1 style="font-size:clamp(2rem,4vw,3rem)">Lab news</h1>
-        <p>New results, arrivals, awards and talks. Newest first.</p>
+        <p>Building the laboratory, and what came out of it. Newest first.</p>
       </div>
 
-      <!-- ================= NEWS ITEMS ================================
-           Copy one whole <article class="news-item"> block per news item,
-           newest at the top. Delete a block once it stops being news — a
-           short, current list reads better than a long archive.
+      <!-- ================= NEWS ENTRIES ===============================
+           One <article class="news-item"> per entry, newest at the top.
+           The text is the first child; the picture (if any) is the second
+           child and lands in the right-hand third of the row. An entry with
+           no picture simply omits it and its text runs full width.
 
-           Each item is two columns: the text (left, 2/3 of the width) and a
-           picture (right, 1/3). Drop a screenshot into img/news/ and swap the
-           placeholder for the commented-out <a><img></a> shown in the first
-           item. To run an item full width with no picture, delete the
-           <figure> element — the grid collapses to one column on its own.
+           To add an entry, copy one whole <article> block. Put the picture in
+           img/news/ first, then reference it as ../img/news/<name>.
            ============================================================= -->
       <div class="news-body">
 
@@ -77,13 +75,8 @@
               fields and strong interactions coexist.
             </p>
           </div>
-          <!-- 图片放 img/news/，然后把占位 div 换成：
-               <a class="news-item__figure" href="https://arxiv.org/abs/2611.35057">
-                 <img src="../img/news/fci.png" alt="…">
-               </a>
-               alt 文字必填。若要改成整宽无图，删掉整个 <figure> 元素即可。 -->
           <a class="news-item__figure" href="https://arxiv.org/abs/2611.35057">
-            <img src="../img/news/fci.png" alt="Screenshot of the arXiv page for the fractional Chern insulator preprint">
+            <img src="../img/news/fci.png" alt="Screenshot of the arXiv page for the fractional Chern insulator preprint" loading="lazy">
           </a>
         </article>
 
@@ -101,38 +94,109 @@
             </p>
           </div>
           <a class="news-item__figure" href="https://arxiv.org/abs/2608.23711">
-            <img src="../img/news/spin.png" alt="Screenshot of the arXiv page for the electron spin interaction preprint">
+            <img src="../img/news/spin.png" alt="Screenshot of the arXiv page for the electron spin interaction preprint" loading="lazy">
           </a>
         </article>
 
         <article class="news-item">
           <div>
-            <p class="news-item__date"><time datetime="2025">2025</time></p>
-            <h3 class="news-item__title">Doped quantum antiferromagnet in <em>Nature</em></h3>
+            <p class="news-item__date"><time datetime="2025-09-15">15 September 2025</time></p>
+            <h3 class="news-item__title">Antoine Browaeys visits — and a week later we see single atoms</h3>
             <p>
-              Our paper
-              <a href="https://www.nature.com/articles/s41586-025-09377-1">Realization
-              of a doped quantum antiferromagnet in a Rydberg tweezer array</a>
-              appeared in <em>Nature</em> <strong>644</strong>, 889–895.
+              Antoine Browaeys, a pioneer of Rydberg atom arrays, visited the
+              group and gave a superb seminar. At that point we had still not
+              seen a single atom in the tweezers. A week after his visit, we
+              trapped and imaged individual atoms.
             </p>
           </div>
-          <div class="news-item__figure news-item__figure--placeholder">
-            Screenshot<br>img/news/antiferromagnet.jpg
+          <img class="news-item__figure" src="../img/news/antoine.jpg" alt="Antoine Browaeys visiting the group" loading="lazy">
+        </article>
+
+        <article class="news-item">
+          <div>
+            <p class="news-item__date"><time datetime="2025-08">August 2025</time></p>
+            <h3 class="news-item__title">2D and 3D MOTs</h3>
+            <p>
+              We have a 2D MOT and a 3D MOT! The first cold atoms in the lab,
+              held where we want them.
+            </p>
+          </div>
+          <img class="news-item__figure" src="../img/news/2d-mot.gif" alt="Animation of the magneto-optical trap loading atoms" loading="lazy">
+          <img class="news-item__figure" src="../img/news/the-students.jpg" alt="The group at the magneto-optical trap" loading="lazy">
+        </article>
+
+        <article class="news-item">
+          <div>
+            <p class="news-item__date"><time datetime="2025-06">June 2025</time></p>
+            <h3 class="news-item__title">Four new members join</h3>
+            <p>
+              Ziqi Zhou joined us to start her PhD, and Tianle Gu, Tong Wu and
+              Yuzhe Wang came aboard as interns. The atoms are waiting for us!
+            </p>
           </div>
         </article>
 
         <article class="news-item">
           <div>
-            <p class="news-item__date"><time datetime="2024-09">September 2024</time></p>
-            <h3 class="news-item__title">The group starts at the Institute of Physics</h3>
+            <p class="news-item__date"><time datetime="2025-05">May 2025</time></p>
+            <h3 class="news-item__title">IAQMEP vacuum system goes into bake-out</h3>
             <p>
-              Cheng Chen joined the Institute of Physics, Chinese Academy of
-              Sciences as a Special Research Fellow through the Academy's Talent
-              Introduction Programme, and began building the Rydberg atom array
-              laboratory.
+              The IAQMEP apparatus went into bake-out. Baking drives water and
+              hydrocarbons off the chamber walls, which is what it takes to
+              reach the ultra-high vacuum the experiment needs.
             </p>
           </div>
-          <!-- No link for this one, so no picture column. -->
+          <img class="news-item__figure" src="../img/news/iaqmep-vacuum.jpg" alt="The IAQMEP vacuum chamber during bake-out" loading="lazy">
+          <img class="news-item__figure" src="../img/news/baking.jpg" alt="Bake-out in progress" loading="lazy">
+        </article>
+
+        <article class="news-item">
+          <div>
+            <p class="news-item__date"><time datetime="2025-01">January 2025</time></p>
+            <h3 class="news-item__title">Computer benches and aluminium framing finished</h3>
+            <p>
+              Just before the Spring Festival, the computer workstations and
+              the aluminium profile frames were complete. This is the skeleton
+              the optics and electronics would be mounted on.
+            </p>
+          </div>
+          <img class="news-item__figure" src="../img/news/computer.jpg" alt="Computer workstations and aluminium profile frames" loading="lazy">
+        </article>
+
+        <article class="news-item">
+          <div>
+            <p class="news-item__date"><time datetime="2024-11">November 2024</time></p>
+            <h3 class="news-item__title">Qianjiao He joins</h3>
+            <p>
+              Qianjiao He joined the group as a joint-training student and
+              began her internship.
+            </p>
+          </div>
+        </article>
+
+        <article class="news-item">
+          <div>
+            <p class="news-item__date"><time datetime="2024-10">October 2024</time></p>
+            <h3 class="news-item__title">The optical table arrives</h3>
+            <p>
+              Our optical table was delivered — the surface the whole
+              laser-cooling experiment would be built on.
+            </p>
+          </div>
+          <img class="news-item__figure" src="../img/news/optical-table.jpg" alt="The newly delivered optical table" loading="lazy">
+        </article>
+
+        <article class="news-item">
+          <div>
+            <p class="news-item__date"><time datetime="2024-09">September 2024</time></p>
+            <h3 class="news-item__title">Cheng joins the Institute of Physics, and the lab begins</h3>
+            <p>
+              Cheng Chen joined the Institute of Physics, Chinese Academy of
+              Sciences full time as a Special Research Fellow through the
+              Academy's Talent Introduction Programme, and started building the
+              laboratory from an empty room.
+            </p>
+          </div>
         </article>
 
       </div>
@@ -202,12 +266,9 @@
         <h4>Links</h4>
         <ul class="footer-links">
           <li><a href="https://iop.cas.cn/rcjy/tpyjy/?id=6939">IOP profile</a></li>
-          <li><a href="http://english.iop.cas.cn/">Institute of Physics (EN)</a></li>
-          <li><a href="https://english.cas.cn/">Chinese Academy of Sciences (EN)</a></li>
           <li><a href="https://scholar.google.com/citations?user=uDo80QYAAAAJ&amp;hl=en">Google Scholar</a></li>
           <li><a href="https://atom-tweezers-io.org/">Quantum Optics – Atoms, France</a></li>
-          <li><a href="https://orcid.org/">ORCID</a></li>
-          <li><a href="https://arxiv.org/a/chen_c_1">arXiv</a></li>
+          <li><a href="http://english.iop.cas.cn/">IOP (English)</a></li>
         </ul>
       </div>
     </div>

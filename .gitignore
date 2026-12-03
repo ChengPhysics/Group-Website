@@ -21,3 +21,8 @@ incoming/*.gif
 incoming/*.avif
 incoming/*.JPG
 incoming/*.PNG
+
+# Scratch directory left behind by an interrupted `pip install --target`
+# attempt. Not part of the site.
+.pytmp/
+.pylibs/
