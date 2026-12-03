@@ -22,7 +22,14 @@ incoming/*.avif
 incoming/*.JPG
 incoming/*.PNG
 
-# Scratch directory left behind by an interrupted `pip install --target`
-# attempt. Not part of the site.
+# Scratch directories. .pillibs / .wheels hold Pillow, fetched with Node
+# because pip cannot reach PyPI from the build sandbox; they are only needed to
+# re-run tools/crop_people.py and must never be committed.
 .pytmp/
 .pylibs/
+.pipwork/
+.pillibs/
+
+# Pillow wheel and its unpacked copy.
+.wheels/
+.orig/
