@@ -719,12 +719,18 @@ hr {
    the extra width runs off to the right, giving the pictures room.
    The min() keeps the list from overflowing a window narrower than the row. */
 .news-body {
-  /* Row width and column ratio are solved together so the picture column comes
-     out at 458px on a 1200px container — 20% narrower than the 573px it was.
-     With 2.6fr / 1fr (3.6 parts) that needs a row of 458 x 3.6 + 24 = 1674px,
-     i.e. 1.395x the container. The text keeps 2.6x the picture's width. */
+  /* The row is capped at the viewport so the text and the picture are always on
+     screen together, and at 1366px so the text column does not grow without
+     limit on a very wide monitor. With the 2:1 split below, that puts the
+     picture at about 447px and the text at about 895px — both comfortably
+     readable, and neither one pushing the other off-screen.
+
+     Earlier attempts widened the row past the container (to 1.395x) to reach a
+     458px picture; the picture then started past the right edge of the page and
+     the text column swallowed the whole viewport, so the page looked
+     unchanged. */
   width: 100%;
-  max-width: min(calc(var(--container) * 1.395), 100vw);
+  max-width: min(100vw, 1366px);
 }
 
 .news-item {
@@ -735,7 +741,7 @@ hr {
      column 573px at a 1200px container — 1.5x the 382px it was when the row was
      4/3. Two pictures stack in that same column rather than sitting side by
      side, so they stay identical in width. */
-  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: clamp(1rem, 2vw, 1.5rem);
   align-items: start;
   padding-block: 1rem;
@@ -781,10 +787,6 @@ hr {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-accent-dark);
-}
-.news-item__title {
-  font-size: 1.25rem;
-  margin: 0 0 0.35rem;
 }
 .news-item p { margin-bottom: 0; }
 
