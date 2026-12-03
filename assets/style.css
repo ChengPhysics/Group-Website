@@ -9,6 +9,9 @@
    1. DESIGN TOKENS  —  change these to re-brand the whole site
    -------------------------------------------------------------------------- */
 :root {
+  /* Distance from the top of a News row to the first line of its description.
+     The picture's top edge is aligned to that same line. */
+  --news-desc-offset: 1.625rem;
   /* Colours. These five values are the entire palette.
      Deep crimson, not a bright primary red: lower saturation reads as calmer
      at the same visual weight, and the measured contrast goes UP rather than
@@ -747,24 +750,26 @@ hr {
   padding-block: 1rem;
   border-bottom: 1px solid var(--color-line);
 }
-/* Text: the wider column, as a flex column so its first child — the date
-   line — can be pulled flush to the top of the row cell. That makes the
-   picture's top edge line up with the bottom edge of the date. */
+/* Text: the wider column. It shrink-wraps to its own content (no stretch) so
+   the description's top edge has a definite position in the row for the picture
+   to line up with. */
 .news-item > .news-item__text {
   grid-column: 1 / 2;
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
+  align-self: start;
+  min-width: 0;
 }
-/* Nothing above the date inside its own line box. */
-.news-item__date {
-  margin-top: 0;
-  padding-top: 0;
-  line-height: 1;
+/* The description paragraph and the picture are both pushed down by
+   `--news-desc-offset`, so their top edges sit on the same line — below the
+   date, which stays at the top of the row.
+
+   The offset has to be on the paragraph rather than on the text block: an
+   offset on the block would carry the date down with it and nothing would line
+   up. The picture gets the same value as a top margin. */
+.news-item__text > p:not(.news-item__date) { padding-top: var(--news-desc-offset); }
+.news-item > .news-item__figure {
+  margin-top: var(--news-desc-offset);
+  align-self: start;
 }
-/* The picture is top-aligned with the row, which coincides with the bottom of
-   the date line because the date's line box ends there. */
-.news-item > .news-item__figure { margin-top: 0; align-self: start; }
 /* Every picture goes in the same right-hand column, so all of them — in every
    entry, and both pictures of a two-picture entry — share one left edge and one
    width. Two pictures simply stack vertically.
@@ -780,9 +785,13 @@ hr {
 .news-item:first-child { padding-top: 0; }
 .news-item:last-child { border-bottom: 0; }
 
+/* The date line. Its height (font-size x line-height) plus its bottom margin is
+   what `--news-desc-offset` compensates for, so keep the two in step: if either
+   value here changes, update the variable as well. */
 .news-item__date {
   margin: 0 0 0.25rem;
   font-size: 0.8125rem;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;

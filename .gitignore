@@ -37,3 +37,14 @@ incoming/*.PNG
 # Full-resolution originals kept aside for re-cropping. The site only needs the
 # resized copies in img/people/, so these must not be committed.
 img/people/photo/
+
+# Hand-adjusted working copies. img/people/ itself holds the versions the site
+# serves; anything in a sub-folder is a private backup and stays out of git.
+img/people/good size/
+img/people/_new/
+
+# Loose copies left in img/people/ under a camera-style name ("Tong Wu.jpg").
+# The served files are the lowercase, hyphenated ones ("tong-wu.jpg"), and two
+# names for one portrait is how the Team photos ended up 404 on Pages.
+img/people/*[A-Z]*.jpg
+img/people/*\ *.jpg
