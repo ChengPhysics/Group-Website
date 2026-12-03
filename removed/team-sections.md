@@ -1,0 +1,51 @@
+# Sections removed from people/index.html
+
+Both were hidden at the group's request. The markup below is verbatim, so
+either block can be pasted back into `people/index.html`.
+
+- **Postdocs** — the group has no postdocs at the moment. It sat inside the
+  "Group members" section, immediately before the PhD Students heading.
+  `img/people/postdoc.jpg` is its portrait slot.
+- **Alumni** — held only a placeholder entry. It was its own `<section>` just
+  before the closing `</main>`.
+
+## Restoring the Postdocs block
+
+Paste it after the `</div>` that closes the Principal Investigator block,
+before the PhD Students heading.
+
+```html
+<h2 class="cat">Postdocs</h2>
+      <div class="people-grid">
+
+        <article class="member">
+          <div class="member__photo member__photo--placeholder">img/people/postdoc.jpg</div>
+          <div>
+            <h3 class="member__name"><span class="member__degree">Dr.</span> Postdoc Name</h3>
+            <p class="member__role">Postdoc · since 2025</p>
+            <p class="member__note">
+              Works on the tweezer apparatus, with a focus on optical
+              addressing and single-site readout.
+            </p>
+            <p class="member__links"><a href="mailto:postdoc@iphy.ac.cn">Email</a></p>
+          </div>
+        </article>
+
+      </div>
+```
+
+## Restoring the Alumni block
+
+Paste it just before the closing `</main>`.
+
+```html
+<!-- ===================== ALUMNI ==================================== -->
+  <section class="section section--alt section--rule">
+    <div class="container">
+      <h2 class="cat">Alumni</h2>
+      <ul class="member-list">
+        <li><strong>Former Member</strong><span>Role · years · now at …</span></li>
+      </ul>
+    </div>
+  </section>
+```
