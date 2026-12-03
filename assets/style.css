@@ -744,10 +744,15 @@ hr {
   grid-column: 1 / 4;
   max-width: calc(var(--container) * 2 / 3);
 }
-/* First picture: the column immediately after the text, never the far edge. */
+/* Every picture goes in the same right-hand column, so all of them — in every
+   entry, and both pictures of a two-picture entry — share one left edge and one
+   width. Two pictures simply stack vertically.
+
+   (An earlier version gave the second picture its own column, 4/6. In a
+   4-column grid that lands in an implicit fifth column: the picture sat beside
+   the first instead of under it, 24px further right, which read as
+   misalignment.) */
 .news-item > .news-item__figure { grid-column: 4 / 5; }
-/* Second picture: the column added beside it (4-column grid + 1 = column 5). */
-.news-item > .news-item__figure:last-child:nth-child(3) { grid-column: 4 / 6; }
 /* An entry with no picture lets its text use the full width. */
 .news-item > :first-child:last-child { grid-column: 1 / -1; }
 .news-item:first-child { padding-top: 0; }
@@ -768,11 +773,14 @@ hr {
 .news-item p { margin-bottom: 0; }
 
 /* Right-hand column. Clickable when the picture links to the paper; a plain
-   dashed box while the screenshot is still missing. */
+   dashed box while the screenshot is still missing.
+   The bottom margin only shows when an entry has two pictures, which then sit
+   a consistent distance apart. */
 .news-item__figure {
-  margin: 0;
+  margin: 0 0 0.75rem;
   display: block;
 }
+.news-item__figure:last-child { margin-bottom: 0; }
 /* Matches both <a class="news-item__figure"><img></a> and a bare
    <img class="news-item__figure">. */
 .news-item__figure img,
@@ -805,8 +813,7 @@ a.news-item__figure:hover img { border-color: var(--color-accent); }
 @media (max-width: 760px) {
   .news-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .news-item > :first-child,
-  .news-item > .news-item__figure,
-  .news-item > .news-item__figure:last-child:nth-child(3) { grid-column: 1 / -1; }
+  .news-item > .news-item__figure { grid-column: 1 / -1; }
   .news-item__figure,
   img.news-item__figure { max-width: 22rem; }
 }
