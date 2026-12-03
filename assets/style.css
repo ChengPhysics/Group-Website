@@ -490,26 +490,21 @@ hr {
    following the pattern used by aidelsburgerlab.com/group.html: a small
    portrait beside the text, so many people fit without a very long page. */
 
-/* Category heading, with the short accent rule beneath it. */
+/* Category heading. The rule under it is exactly as wide as the text: the
+   heading is shrink-wrapped with `display: table`, so its bottom border sizes
+   to the words rather than to the column. (A fixed-width ::after could only
+   ever be one length, however long the label.) */
 .cat {
-  position: relative;
+  display: table;
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.01em;
+  line-height: 1.3;
   color: var(--color-ink);
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid var(--color-accent);
   margin: 0 0 1.5rem;
-}
-.cat::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 48px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--color-accent);
 }
 .people-grid + .cat { margin-top: 2.75rem; }
 
