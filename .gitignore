@@ -43,8 +43,16 @@ img/people/photo/
 img/people/good size/
 img/people/_new/
 
-# Loose copies left in img/people/ under a camera-style name ("Tong Wu.jpg").
-# The served files are the lowercase, hyphenated ones ("tong-wu.jpg"), and two
-# names for one portrait is how the Team photos ended up 404 on Pages.
-img/people/*[A-Z]*.jpg
-img/people/*\ *.jpg
+# Loose copies left in img/people/ under a camera-style name ("Tong Wu.jpg"),
+# plus the PNG/JPEG sources those were made from. The served files are the
+# lowercase, hyphenated JPEGs ("tong-wu.jpg") that people/index.html references;
+# a second name for the same portrait is how the Team photos ended up 404 on
+# GitHub Pages, which serves files case-sensitively.
+
+# A pattern like img/people/*[A-Z]*.jpg must NOT be used here: git honours
+# core.ignorecase (true on Windows), so [A-Z] also matches lowercase letters and
+# the hyphen, and it silently swallows every real file such as
+# wang-xingke.jpg. List the extensions instead.
+img/people/*.png
+img/people/*.jpeg
+img/people/*.webp
