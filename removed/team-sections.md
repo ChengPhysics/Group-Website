@@ -49,3 +49,23 @@ Paste it just before the closing `</main>`.
     </div>
   </section>
 ```
+
+## Removed placeholder: second PhD student
+
+Deleted from the PhD Students grid — it was a placeholder with no real
+member behind it. `img/people/phd2.jpg` was its portrait slot. Paste it back
+inside the PhD Students `<div class="people-grid">`, after the Yuchen Guo
+card, if that slot is ever needed again.
+
+```html
+<article class="member">
+          <div class="member__photo member__photo--placeholder">img/people/phd2.jpg</div>
+          <div>
+            <h3 class="member__name">PhD Student Name</h3>
+            <p class="member__role">PhD · since 2025</p>
+            <p class="member__note">
+              Works on laser-addressed arrays and topological phases.
+            </p>
+          </div>
+        </article>
+```
