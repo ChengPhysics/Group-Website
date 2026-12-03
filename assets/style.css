@@ -427,15 +427,19 @@ hr {
      container. With `1fr 2fr` the column was 384px wide while the picture
      rendered at 190px, so ~194px of empty space sat between the two — the
      "big gap" on the People page. The text column now takes all the rest. */
-  grid-template-columns: clamp(140px, 17vw, 200px) minmax(0, 1fr);
+  grid-template-columns: clamp(90px, 10vw, 112px) minmax(0, 1fr);
   /* Half the previous gap (was clamp(1.5rem, 4vw, 3rem)). */
   gap: clamp(0.75rem, 2vw, 1.5rem);
   align-items: start;
   padding-block: clamp(2rem, 4vw, 3rem);
 }
 .person + .person { border-top: 1px solid var(--color-line); }
+/* The PI's portrait is capped separately so it stays close in size to the
+   member cards in the grid below (see .member__photo): the column is 112px
+   but the image is held to 112px too, rather than stretching to fill it. */
 .person__photo {
   width: 100%;
+  max-width: 112px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius);
@@ -516,7 +520,9 @@ hr {
   margin-bottom: 0;
 }
 
-/* One member: portrait left, text right. */
+/* One member: portrait left, text right. The column is exactly the portrait
+   width, so the picture is never squeezed — that was why the cards looked
+   smaller than they were meant to. */
 .member {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
