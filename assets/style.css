@@ -554,6 +554,14 @@ hr {
 }
 /* "Dr." / "Prof." set quietly before the name, as the reference site does. */
 .member__degree { font-weight: 400; color: var(--color-muted); }
+/* Chinese name after the English one, set slightly quieter so the English
+   name still leads. `lang` also tells screen readers to switch voice. */
+.name-zh {
+  font-size: 0.9375em;
+  font-weight: 500;
+  color: var(--color-body);
+  white-space: nowrap;
+}
 .member__role {
   color: var(--color-muted);
   font-size: 0.875rem;
