@@ -69,3 +69,24 @@ card, if that slot is ever needed again.
           </div>
         </article>
 ```
+
+## Removed: the "Who we are" page header
+
+Deleted from the top of people/index.html. The Team page now begins directly
+with the Principal Investigator block. Paste this back inside `<main>`,
+before the first `<section>`, if the page ever needs an introduction again.
+
+```html
+<section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Team</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem)">Who we are</h1>
+        <p>
+          We are a small, hands-on experimental group. Everyone here spends
+          time both at the optical table and in the analysis code.
+        </p>
+      </div>
+    </div>
+  </section>
+```
