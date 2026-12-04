@@ -332,7 +332,9 @@ hr {
 .hero h1 {
   color: #fff;
   margin-bottom: 0.6rem;
-  font-size: clamp(1.9rem, 3.6vw, 3.25rem);
+  /* Smaller than the original clamp(1.9rem, 3.6vw, 3.25rem): the current
+     headline is 55 characters and wrapped to two long lines at the old size. */
+  font-size: clamp(1.65rem, 3.13vw, 2.83rem);
   line-height: 1.18;
 }
 /* Same width as the headline — no separate max-width. */
