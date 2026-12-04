@@ -1,4 +1,4 @@
-# Atom Array Group@IOP | Chen Lab — website
+# AtomArray-Group@IOP | Chen Lab — website
 
 Live at <https://chengphysics.github.io/Group-Website/>
 
