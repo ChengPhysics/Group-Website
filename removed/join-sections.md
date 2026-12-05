@@ -34,3 +34,35 @@ openings grid and the "How to apply" section.
     </div>
   </section>
 ```
+
+## How to apply (instructions only)
+
+The application instructions were removed; the section itself stays on the
+page with its two buttons and is now headed "Get in touch". Paste this
+block back in place of it if the full instructions are ever wanted again.
+
+```html
+        <div>
+          <h2>How to apply</h2>
+        </div>
+        <div class="prose">
+          <p>
+            Send a single PDF to
+            <a href="mailto:cheng.chen@iphy.ac.cn">cheng.chen@iphy.ac.cn</a>
+            with the subject line <em>“Application — &lt;position&gt;”</em>,
+            containing:
+          </p>
+          <ol>
+            <li>A short cover letter (one page) explaining why this group.</li>
+            <li>Your CV, including any publications and code you are proud of.</li>
+            <li>Transcripts, and the names of two referees.</li>
+          </ol>
+          <p>
+            Informal emails asking questions before applying are genuinely
+            welcome — there is no penalty for asking.
+          </p>
+          <div class="btn-row" style="margin-top:1.75rem">
+            <a class="btn" href="mailto:cheng.chen@iphy.ac.cn">Email the PI</a>
+            <a class="btn btn--ghost" href="../publications/">Read our papers</a>
+          </div>
+```
