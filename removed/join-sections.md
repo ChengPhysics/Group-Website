@@ -73,3 +73,12 @@ The grid now holds three cards: PhD Students, Postdoctoral Researchers and
 Undergraduate Internships. The original set also had "PhD & Master's
 students" and "Joint-training students"; if either is ever wanted back, add
 an <article class="card"> block inside the grid in join/index.html.
+
+## Getting here (removed)
+
+Deleted from the Find us section; the Address card now carries the building
+name instead. Paste this back as a sibling of the Address <div> if needed.
+
+```html
+
+```
