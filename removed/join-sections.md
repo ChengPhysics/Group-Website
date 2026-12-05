@@ -66,3 +66,10 @@ block back in place of it if the full instructions are ever wanted again.
             <a class="btn btn--ghost" href="../publications/">Read our papers</a>
           </div>
 ```
+
+## Openings cards (original four)
+
+The grid now holds three cards: PhD Students, Postdoctoral Researchers and
+Undergraduate Internships. The original set also had "PhD & Master's
+students" and "Joint-training students"; if either is ever wanted back, add
+an <article class="card"> block inside the grid in join/index.html.
