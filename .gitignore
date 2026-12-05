@@ -40,7 +40,12 @@ img/people/photo/
 
 # Hand-adjusted working copies. img/people/ itself holds the versions the site
 # serves; anything in a sub-folder is a private backup and stays out of git.
+# Both spellings are listed because the folder has been named "good size/" and
+# "good/" at different times, and a backup folder holds files with the SAME
+# names as the served ones — committing it would silently overwrite the real
+# portraits.
 img/people/good size/
+img/people/good/
 img/people/_new/
 
 # Loose copies left in img/people/ under a camera-style name ("Tong Wu.jpg"),
