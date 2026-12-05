@@ -1,0 +1,36 @@
+# Sections removed from join/index.html
+
+The "What we offer" block was deleted at the group's request. The markup is
+kept here verbatim so it can be pasted back inside `<main>`, between the
+openings grid and the "How to apply" section.
+
+## What we offer
+
+```html
+<!-- ===================== WHAT WE OFFER ============================ -->
+  <section class="section section--alt section--rule">
+    <div class="container">
+      <div class="split">
+        <div><h2>What we offer</h2></div>
+        <div class="grid grid--2">
+          <div>
+            <h3>Real hardware</h3>
+            <p style="font-size:0.9375rem">You will not be running someone else's black box. Members here build the laser systems, the vacuum chamber and the control electronics.</p>
+          </div>
+          <div>
+            <h3>Real mentorship</h3>
+            <p style="font-size:0.9375rem">Regular one-to-one meetings, an individual development plan, and support for conferences and collaborations abroad.</p>
+          </div>
+          <div>
+            <h3>Strong collaborations</h3>
+            <p style="font-size:0.9375rem">Ongoing joint work with groups at the Institut d'Optique, Harvard and Tsinghua, among others.</p>
+          </div>
+          <div>
+            <h3>A world-class institute</h3>
+            <p style="font-size:0.9375rem">The Institute of Physics, Chinese Academy of Sciences is one of China's leading physics research centres, with a wide range of seminars, visitors and shared facilities.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+```
