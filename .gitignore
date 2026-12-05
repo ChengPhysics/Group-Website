@@ -61,3 +61,8 @@ img/people/_new/
 img/people/*.png
 img/people/*.jpeg
 img/people/*.webp
+
+# Bulk-downloaded asset dumps. Some folders inside img/ hold scraped icons that
+# no page references; they must not be committed (one dump alone was 8.3 MB).
+img/news/resources/
+img/resources/
