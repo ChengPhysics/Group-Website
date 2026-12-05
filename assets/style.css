@@ -397,6 +397,17 @@ hr {
 
 .section-head { max-width: var(--container-narrow); margin-bottom: 2.5rem; }
 .section-head h2 { margin-bottom: 0.5rem; }
+/* The key to the author markers under the Publications heading. Smaller than
+   the page head's body text (1rem) because it is a legend, not prose — and
+   narrower still on small screens so it stays on one or two lines. */
+.pub-legend {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+@media (max-width: 560px) {
+  .pub-legend { font-size: 0.75rem; }
+}
 
 /* Two-column "label / body" rows, like a spec sheet. */
 .split {
