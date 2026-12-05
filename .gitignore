@@ -66,3 +66,6 @@ img/people/*.webp
 # no page references; they must not be committed (one dump alone was 8.3 MB).
 img/news/resources/
 img/resources/
+
+# Local backup taken before optimising images. Not part of the site.
+img/_backup-before-optimisation/

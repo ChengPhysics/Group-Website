@@ -322,13 +322,31 @@ hr {
       text sits, fading to the right), then a crimson accent glow, then the
       photograph itself.
       Replace img/background.jpg to change the image; nothing else to edit. */
+    /* Gradients only: they cost nothing to download, so every page can carry
+       them. The photograph is added by .hero--photo below, which only the home
+       page uses — otherwise all five pages would fetch a 255 KB image they
+       never display. */
     background-image:
       var(--color-hero-overlay),
       radial-gradient(1100px 520px at 78% 18%, rgba(179, 36, 43, 0.30), transparent 60%),
-      url("../img/background.jpg");
+      linear-gradient(135deg, #101a33 0%, #0f172a 55%, #1b2438 100%);
     background-size: cover, cover, cover;
     background-position: center, center, center;
     background-repeat: no-repeat;
+}
+
+/* The hero photograph. Scoped to this class rather than baked into .hero
+   because all five pages share this stylesheet: a url() in .hero would make
+   every page download a 255 KB image that only the home page displays.
+   The home page marks its hero as <section class="hero hero--photo">. */
+.hero--photo {
+  background-image:
+    var(--color-hero-overlay),
+    radial-gradient(1100px 520px at 78% 18%, rgba(179, 36, 43, 0.30), transparent 60%),
+    url("../img/background.jpg");
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
 }
 
 /* ~1.8x the previous 46rem text block. The outer .container caps this at
