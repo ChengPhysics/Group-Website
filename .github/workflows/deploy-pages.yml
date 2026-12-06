@@ -1,0 +1,43 @@
+name: Deploy site to GitHub Pages
+
+# Publishes the repository root to GitHub Pages on every push to `main`.
+# No build step: the site is plain HTML/CSS/JS, so what you see in the
+# editor is exactly what gets served.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets you redeploy by hand from the Actions tab
+
+# Permissions and concurrency required by GitHub Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .              # the whole repo root, minus dotfiles
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

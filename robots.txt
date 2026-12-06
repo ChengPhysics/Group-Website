@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chengphysics.github.io/Group-Website/sitemap.xml

@@ -1,0 +1,1001 @@
+/* ==========================================================================
+   Quantum Materials & Spectroscopy Group — stylesheet
+   --------------------------------------------------------------------------
+   This is the ONLY file you need to touch to change the look of the site.
+   Everything is driven by the variables in :root below.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS  —  change these to re-brand the whole site
+   -------------------------------------------------------------------------- */
+:root {
+  /* Distance from the top of a News row to the first line of its description.
+     The picture's top edge is aligned to that same line. */
+  --news-desc-offset: 1.625rem;
+  /* Colours. These five values are the entire palette.
+     Deep crimson, not a bright primary red: lower saturation reads as calmer
+     at the same visual weight, and the measured contrast goes UP rather than
+     down. Both accents clear WCAG AA (>= 4.5:1) against white, so they are
+     safe as text colour AND as a background under white text. */
+  --color-accent:        #b3242b;   /* deep crimson: links, rules, highlights */
+  --color-accent-dark:   #8f1c22;   /* link hover + announcement strip       */
+  --color-accent-soft:   #f7e9ea;   /* soft tinted panels                    */
+  --color-ink:           #0f172a;   /* headings, darkest text              */
+  --color-body:          #4a4a4a;   /* paragraph text                      */
+
+  /* Derived surfaces — usually you can leave these alone. */
+  --color-bg:            #ffffff;
+  --color-bg-alt:        #fafafa;
+  --color-line:          #e7e7e7;
+  --color-muted:         #718096;
+  --color-header-bg:     rgba(255, 255, 255, 0.86);  /* sticky header glass */
+  --color-hero-overlay:  linear-gradient(105deg, rgba(15, 23, 42, 0.88) 0%,
+                                                rgba(15, 23, 42, 0.55) 55%,
+                                                rgba(15, 23, 42, 0.28) 100%);
+
+  /* Type */
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --container:    1200px;
+  --container-narrow: 780px;   /* long-form reading width */
+  --gutter:       clamp(1.25rem, 4vw, 2.5rem);
+  --radius:       8px;
+  --radius-pill:  999px;
+  --header-h:     76px;
+
+  --shadow-soft:  0 1px 2px rgba(15, 23, 42, 0.04);
+
+  /* Publication text sizes — raise these to make the paper list bigger.
+     The authors and journal lines are deliberately a touch larger than body
+     text so long author lists stay comfortable to read. */
+  --pub-title:    1.375rem;    /* paper title             (22px) */
+  --pub-meta:     1.125rem;    /* authors + journal       (18px) */
+  --pub-link:     1rem;        /* [arXiv] and other pills (16px) */
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET
+   -------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-body);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;          /* 17px */
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--color-accent-dark); text-decoration: none; }
+a:hover, a:focus { color: var(--color-ink); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.6em;
+}
+
+h1 { font-size: clamp(2.25rem, 5.2vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
+h3 { font-size: 1.15rem; line-height: 1.35; letter-spacing: -0.01em; }
+h4 { font-size: 1rem; letter-spacing: 0; }
+
+p { margin: 0 0 1.1em; }
+p:last-child { margin-bottom: 0; }
+
+ul, ol { margin: 0 0 1.1em; padding-left: 1.15rem; }
+li { margin-bottom: 0.35em; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  margin: 3rem 0;
+}
+
+::selection { background: var(--color-accent); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. LAYOUT PRIMITIVES
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: clamp(3rem, 7vw, 5.5rem); }
+.section--tight { padding-block: clamp(2.25rem, 5vw, 3.5rem); }
+.section--alt { background: var(--color-bg-alt); }
+.section--tint { background: var(--color-accent-soft); }
+
+/* A hairline rule that separates major bands without adding visual weight. */
+.section--rule { border-top: 1px solid var(--color-line); }
+
+.stack > * + * { margin-top: 1rem; }
+
+/* --------------------------------------------------------------------------
+   4. HEADER / NAV
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  background: var(--color-ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 0.75rem; color: #fff; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-header-bg);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.site-header.is-stuck {
+  border-bottom-color: var(--color-line);
+  box-shadow: var(--shadow-soft);
+}
+
+.header-inner {
+  min-height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand { display: flex; flex-direction: column; gap: 0.1rem; }
+.brand__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.brand__sub {
+  font-size: 0.6875rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.brand:hover .brand__name { color: var(--color-accent-dark); }
+
+.nav { display: flex; align-items: center; gap: 1.75rem; }
+.nav a {
+  position: relative;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-body);
+  padding-block: 0.35rem;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav a:hover, .nav a:focus { color: var(--color-ink); }
+.nav a:hover::after, .nav a:focus::after { transform: scaleX(1); }
+.nav a[aria-current="page"] { color: var(--color-ink); font-weight: 600; }
+.nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* Graceful degradation: if JavaScript never runs, `no-js` stays on <html>
+   and the hamburger button is never shown, so the nav stays permanently
+   visible instead of being stuck behind a dead button.
+   main.js removes the class as its first action. */
+.no-js .nav-toggle { display: none; }
+
+/* Mobile menu button — hidden on desktop, see §11. */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-right: -8px;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: #fff;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--color-ink);
+  position: relative;
+}
+.nav-toggle span::before,
+.nav-toggle span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--color-ink);
+  transition: transform 0.2s ease, top 0.2s ease;
+}
+.nav-toggle span::before { top: -6px; }
+.nav-toggle span::after  { top: 6px; }
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover, .btn:focus { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+.btn--ghost { background: transparent; color: var(--color-ink); }
+.btn--ghost:hover, .btn--ghost:focus { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+
+.btn--accent { background: var(--color-accent); border-color: var(--color-accent); }
+.btn--accent:hover, .btn--accent:focus { background: var(--color-accent-dark); border-color: var(--color-accent-dark); }
+
+.btn--light { background: #fff; border-color: #fff; color: var(--color-ink); }
+.btn--light:hover, .btn--light:focus { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* A quiet text link with a trailing arrow. */
+.link-arrow { font-weight: 500; white-space: nowrap; }
+.link-arrow::after { content: " →"; }
+
+/* --------------------------------------------------------------------------
+   6. HERO
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  /* Shorter band. Every value below is exactly 2/3 of the original
+     (min-height was clamp(420px, 62vh, 620px), padding clamp(3.5rem, 9vw, 6.5rem)),
+     so the band keeps its proportions at every window size. */
+  min-height: clamp(280px, 41.3vh, 413px);
+  padding-block: clamp(2.33rem, 6vw, 4.33rem);
+  background-color: var(--color-ink);
+  color: rgba(255, 255, 255, 0.82);
+  overflow: hidden;
+    /* Photo behind the hero, under layers that keep the white headline
+      readable: the shared dark overlay first (opaque on the left where the
+      text sits, fading to the right), then a crimson accent glow, then the
+      photograph itself.
+      Replace img/background.jpg to change the image; nothing else to edit. */
+    /* Gradients only: they cost nothing to download, so every page can carry
+       them. The photograph is added by .hero--photo below, which only the home
+       page uses — otherwise all five pages would fetch a 255 KB image they
+       never display. */
+    background-image:
+      var(--color-hero-overlay),
+      radial-gradient(1100px 520px at 78% 18%, rgba(179, 36, 43, 0.30), transparent 60%),
+      linear-gradient(135deg, #101a33 0%, #0f172a 55%, #1b2438 100%);
+    background-size: cover, cover, cover;
+    background-position: center, center, center;
+    background-repeat: no-repeat;
+}
+
+/* The hero photograph. Scoped to this class rather than baked into .hero
+   because all five pages share this stylesheet: a url() in .hero would make
+   every page download a 255 KB image that only the home page displays.
+   The home page marks its hero as <section class="hero hero--photo">. */
+.hero--photo {
+  background-image:
+    var(--color-hero-overlay),
+    radial-gradient(1100px 520px at 78% 18%, rgba(179, 36, 43, 0.30), transparent 60%),
+    url("../img/background.jpg");
+  background-size: cover, cover, cover;
+  background-position: center, center, center;
+  background-repeat: no-repeat;
+}
+
+/* ~1.8x the previous 46rem text block. The outer .container caps this at
+   1200px; the headline font is scaled down to match, so more words fit per
+   line without the hero growing taller. */
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 82rem;
+}
+/* (the inline SVG backing was removed: the hero now uses a real
+   photograph behind the headline instead — see .hero__inner::before below) */
+.hero h1 {
+  color: #fff;
+  margin-bottom: 0.6rem;
+  /* Smaller than the original clamp(1.9rem, 3.6vw, 3.25rem): the current
+     headline is 55 characters and wrapped to two long lines at the old size. */
+  font-size: clamp(1.65rem, 3.13vw, 2.83rem);
+  line-height: 1.18;
+}
+/* Same width as the headline — no separate max-width. */
+.hero p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  max-width: none;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Slim strip under the hero used for announcements / open positions.
+   Uses the DARKER red: white text on the bright accent would fall below
+   WCAG AA (4.5:1). */
+.notice {
+  background: var(--color-accent-dark);
+  color: #fff;
+}
+.notice__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.7rem;
+  font-size: 0.9375rem;
+}
+.notice a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.notice a:hover { color: var(--color-ink); }
+
+/* --------------------------------------------------------------------------
+   7. CONTENT BLOCKS
+   -------------------------------------------------------------------------- */
+.lead { font-size: 1.1875rem; color: var(--color-ink); }
+
+.prose { max-width: var(--container-narrow); }
+.prose h2 { margin-top: 2.5rem; }
+.prose h2:first-child { margin-top: 0; }
+
+.section-head { max-width: var(--container-narrow); margin-bottom: 2.5rem; }
+.section-head h2 { margin-bottom: 0.5rem; }
+/* The key to the author markers under the Publications heading. Smaller than
+   the page head's body text (1rem) because it is a legend, not prose — and
+   narrower still on small screens so it stays on one or two lines. */
+.pub-legend {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+@media (max-width: 560px) {
+  .pub-legend { font-size: 0.75rem; }
+}
+
+/* Two-column "label / body" rows, like a spec sheet. */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.split + .split { margin-top: 2.5rem; }
+
+.grid { display: grid; gap: 1.5rem; }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Card: flat, hairline border, no shadow. */
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.card:hover { border-color: var(--color-accent); }
+.card h3 { margin-bottom: 0.4rem; }
+.card p { font-size: 0.9375rem; margin-bottom: 0; }
+
+/* Numbered research themes. */
+.theme { border-top: 2px solid var(--color-ink); padding-top: 1.1rem; }
+.theme--accent { border-top-color: var(--color-accent); }
+
+/* A named research project. Same flat treatment as .theme, but the acronym
+   gets its own line so it can be scanned without reading the full name. */
+.project {
+  border-top: 2px solid var(--color-accent);
+  padding-top: 1.1rem;
+}
+.project__acronym {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-accent-dark);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+.project__name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 0.75rem;
+}
+.theme__index {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-accent-dark);
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. PEOPLE
+   -------------------------------------------------------------------------- */
+.person {
+  display: grid;
+  /* The photo column is sized to the photo, not to a fraction of the
+     container. With `1fr 2fr` the column was 384px wide while the picture
+     rendered at 190px, so ~194px of empty space sat between the two — the
+     "big gap" on the People page. The text column now takes all the rest. */
+  grid-template-columns: clamp(86px, 9.5vw, 106px) minmax(0, 1fr);
+  /* Half the previous gap (was clamp(1.5rem, 4vw, 3rem)). */
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  align-items: start;
+  padding-block: clamp(2rem, 4vw, 3rem);
+}
+.person + .person { border-top: 1px solid var(--color-line); }
+/* The PI's portrait: 106x141px against the member cards' 96x128px — exactly
+   10% wider, and the same 3:4 frame. The grid column below matches this width
+   so the picture neither stretches nor leaves dead space beside it. */
+.person__photo {
+  width: 100%;
+  max-width: 106px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--color-bg-alt);
+}
+.person__photo--placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+.person__role { color: var(--color-accent-dark); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.75rem; }
+/* Contact details under the PI's name: one aligned row each, so the email
+   address, IOP profile and Google Scholar line up. colons keep the labels
+   apart without a table. */
+.person__contact { display: grid; gap: 0.3rem; justify-items: start; }
+.person__contact a { font-size: 0.9375rem; }
+.person__contact a[href^="mailto:"]::before { content: "Email: "; color: var(--color-muted); }
+.person h2 { margin-bottom: 0.35rem; }
+.person__links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.75rem; font-size: 0.9375rem; }
+
+/* --------------------------------------------------------------------------
+   8b. PEOPLE — compact overrides
+   --------------------------------------------------------------------------
+   people.html carries more blocks per screen than any other page, and each
+   one was paying the full .section padding plus generous per-row padding.
+   Everything below only tightens spacing; nothing changes type size or colour.
+   Delete this block to go back to the roomier defaults. */
+.people-page .section { padding-block: clamp(1.75rem, 3.2vw, 2.75rem); }
+.people-page .section-head { margin-bottom: 1.5rem; }
+.people-page .section-head h1,
+.people-page .section-head h2 { margin-bottom: 0.25rem; }
+
+/* One person = one row. */
+.people-page .person { padding-block: clamp(1.25rem, 2.4vw, 1.9rem); }
+/* First row in a block needs no leading space — the section padding is above it. */
+.people-page .person:first-child { padding-top: 0; }
+/* No max-width here any more: the grid column already sizes the photo, and
+   capping it again would reintroduce the dead space this change removed. */
+.people-page .person__role { margin-bottom: 0.5rem; }
+.people-page .person__links { margin-top: 0.5rem; gap: 0.85rem; }
+.people-page .person h3 { margin-bottom: 0.25rem; }
+
+/* Compact lists (students, alumni, collaborators). */
+.people-page .member-list li { padding-block: 0.5rem; }
+.people-page .member-list + * { margin-top: 0; }
+
+/* The page is one continuous block, so the band rules between sections
+   would double up with the row hairlines. */
+.people-page .section--rule + .section--rule { border-top: 0; }
+
+/* --------------------------------------------------------------------------
+   8c. PEOPLE — category grids
+   --------------------------------------------------------------------------
+   Group members are listed by category (PI, Postdoc, PhD, Master, Internship,
+   …). Each category is a heading plus an auto-filling grid of compact cards,
+   following the pattern used by aidelsburgerlab.com/group.html: a small
+   portrait beside the text, so many people fit without a very long page. */
+
+/* Category heading. The rule under it is exactly as wide as the text: the
+   heading is shrink-wrapped with `display: table`, so its bottom border sizes
+   to the words rather than to the column. (A fixed-width ::after could only
+   ever be one length, however long the label.) */
+.cat {
+  display: table;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-ink);
+  padding-bottom: 0.45rem;
+  border-bottom: 3px solid var(--color-accent);
+  margin: 0 0 1.5rem;
+}
+.people-grid + .cat { margin-top: 2.75rem; }
+
+/* Two to three cards per row depending on width. */
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem 2rem;
+  margin-bottom: 0;
+}
+
+/* One member: portrait left, text right. The column is exactly the portrait
+   width, so the picture is never squeezed — that was why the cards looked
+   smaller than they were meant to. */
+.member {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+.member__photo {
+  width: 96px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--color-bg-alt);
+}
+.member__photo--placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.625rem;
+  line-height: 1.3;
+  text-align: center;
+  padding: 0.25rem;
+  overflow: hidden;
+}
+.member__name {
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  margin: 0 0 0.15rem;
+}
+/* "Dr." / "Prof." set quietly before the name, as the reference site does. */
+.member__degree { font-weight: 400; color: var(--color-muted); }
+/* Chinese name after the English one, set slightly quieter so the English
+   name still leads. `lang` also tells screen readers to switch voice. */
+.name-zh {
+  font-size: 0.9375em;
+  font-weight: 500;
+  color: var(--color-body);
+  white-space: nowrap;
+}
+.member__role {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 0 0 0.4rem;
+}
+.member__note {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0 0 0.4rem;
+}
+.member__links {
+  font-size: 0.8125rem;
+  margin: 0;
+}
+.member__links a { margin-right: 0.75rem; font-weight: 600; }
+
+/* Research-area pills, matching the reference site's tags. */
+.tags { margin: 0 0 0.4rem; }
+.tag {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent-dark);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  padding: 0.1rem 0.55rem;
+  margin: 0 0.25rem 0.25rem 0;
+}
+.tag:hover { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }
+
+/* Single column below the mobile breakpoint: one member per row. */
+@media (max-width: 560px) {
+  .people-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+}
+
+/* Compact member list (students, alumni). */
+.member-list { list-style: none; padding: 0; margin: 0; }
+.member-list li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1.5rem;
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+  margin: 0;
+}
+.member-list li:first-child { border-top: 1px solid var(--color-line); }
+.member-list strong { color: var(--color-ink); font-weight: 600; }
+.member-list span { color: var(--color-muted); }
+
+/* --------------------------------------------------------------------------
+   9. PUBLICATIONS
+   -------------------------------------------------------------------------- */
+/* Full container width — author lists are long, so they read better wide. */
+.pub-body { width: 100%; }
+
+.pub-year {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-muted);
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--color-accent);
+  margin-bottom: 0;
+}
+
+/* Rows sit tight: the title / authors / venue trio is the unit, and the
+   hairline is what separates one paper from the next. */
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--pub-meta);
+}
+.pub__title {
+  color: var(--color-ink);
+  font-weight: 600;
+  font-size: var(--pub-title);
+  /* Leading below 1. Line-height is what reserves empty space above the cap
+     height and below the descenders, so this is where the title-to-author gap
+     comes from. 0.95 still leaves the title's own glyphs clear of each other,
+     so a two-line title does not overlap. */
+  line-height: 0.95;
+  margin: 0;
+}
+/* line-height 1 = the glyph box with no added leading, so the only space left
+   between the title baseline and the author capitals is the descender
+   clearance (g, y, p, é) plus the accent clearance above the caps — about 5px.
+   The margin then adds a deliberate 0.25rem (4px, ~0.2 of the 18px line) back
+   on top of that, for a total of roughly 9px. */
+.pub__authors { margin: 0.25rem 0 0; font-size: var(--pub-meta); line-height: 1; }
+/* Author markers: * equal contribution, † corresponding author */
+.pub__authors sup {
+  font-size: 0.72em;
+  line-height: 0;
+  margin-left: 0.06em;
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}
+/* Same treatment as the author line: no added leading. The 0.25rem margin
+   matches the author gap, so the title / authors / journal trio is evenly
+   spaced below the title. */
+.pub__venue { margin: 0.25rem 0 0; font-size: var(--pub-meta); color: var(--color-muted); line-height: 1; }
+/* Journal name inherits the link colour (Chinese red) — do not override it. */
+.pub__venue em { font-style: normal; font-weight: 600; }
+/* Journal citation doubles as the link to the paper, so it must read as
+   clickable — underlined, like a normal reference. */
+.pub__venue a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+}
+.pub__venue a:hover { text-decoration-thickness: 2px; }
+/* "[arXiv]" sits inline after the journal citation, not as a separate pill. */
+.pub__venue .pub__arxiv {
+  white-space: nowrap;
+  color: var(--color-accent-dark);
+}
+.pub__venue .pub__arxiv:hover { color: var(--color-ink); }
+
+/* --------------------------------------------------------------------------
+   9b. NEWS
+   -------------------------------------------------------------------------- */
+/* The list is wider than the page container: the row's columns only come out at
+   the intended width if the row itself is wider. 1.452x is what makes the
+   picture column exactly 573px at a 1200px container — 1.5x the 382px it was
+   before. The text still starts at the same left edge as the rest of the page;
+   the extra width runs off to the right, giving the pictures room.
+   The min() keeps the list from overflowing a window narrower than the row. */
+.news-body {
+  /* The row is capped at the viewport so the text and the picture are always on
+     screen together, and at 1230px so the text column does not grow without
+     limit on a very wide monitor. With the 2:1 split below, that puts the
+     picture at about 402px and the text at about 804px — both comfortably
+     readable, and neither one pushing the other off-screen.
+
+     Earlier attempts widened the row past the container (to 1.395x) to reach a
+     458px picture; the picture then started past the right edge of the page and
+     the text column swallowed the whole viewport, so the page looked
+     unchanged. */
+  width: 100%;
+  max-width: min(100vw, 1230px);
+}
+
+.news-item {
+  display: grid;
+  /* Two columns, 2fr / 1fr: the text takes two thirds of the row and every
+     picture takes the remaining third, so all pictures share one width and one
+     left edge. With the row at 1.452x the container this makes the picture
+     column 573px at a 1200px container — 1.5x the 382px it was when the row was
+     4/3. Two pictures stack in that same column rather than sitting side by
+     side, so they stay identical in width. */
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+/* Text: the wider column. It shrink-wraps to its own content (no stretch) so
+   the description's top edge has a definite position in the row for the picture
+   to line up with. */
+.news-item > .news-item__text {
+  grid-column: 1 / 2;
+  align-self: start;
+  min-width: 0;
+}
+/* The description paragraph and the picture are both pushed down by
+   `--news-desc-offset`, so their top edges sit on the same line — below the
+   date, which stays at the top of the row.
+
+   The offset has to be on the paragraph rather than on the text block: an
+   offset on the block would carry the date down with it and nothing would line
+   up. The picture gets the same value as a top margin. */
+.news-item__text > p:not(.news-item__date) { padding-top: var(--news-desc-offset); }
+.news-item > .news-item__figure {
+  margin-top: var(--news-desc-offset);
+  align-self: start;
+}
+/* Every picture goes in the same right-hand column, so all of them — in every
+   entry, and both pictures of a two-picture entry — share one left edge and one
+   width. Two pictures simply stack vertically.
+
+   (An earlier version gave the second picture its own column. In a narrower
+   grid that landed in an implicit extra column: the picture sat beside the
+   first instead of under it, one gap further right, which read as
+   misalignment.) */
+.news-item > :first-child { grid-column: 1 / 2; }
+.news-item > .news-item__figure { grid-column: 2 / 3; }
+/* An entry with no picture lets its text use the full width. */
+.news-item > :first-child:last-child { grid-column: 1 / -1; }
+.news-item:first-child { padding-top: 0; }
+.news-item:last-child { border-bottom: 0; }
+
+/* The date line. Its height (font-size x line-height) plus its bottom margin is
+   what `--news-desc-offset` compensates for, so keep the two in step: if either
+   value here changes, update the variable as well. */
+.news-item__date {
+  margin: 0 0 0.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+.news-item p { margin-bottom: 0; }
+
+/* Right-hand column. Clickable when the picture links to the paper; a plain
+   dashed box while the screenshot is still missing.
+   The bottom margin only shows when an entry has two pictures, which then sit
+   a consistent distance apart. */
+.news-item__figure {
+  margin: 0 0 0.75rem;
+  display: block;
+}
+.news-item__figure:last-child { margin-bottom: 0; }
+/* Matches both <a class="news-item__figure"><img></a> and a bare
+   <img class="news-item__figure">. */
+.news-item__figure img,
+img.news-item__figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg-alt);
+}
+.news-item__figure:hover img,
+a.news-item__figure:hover img { border-color: var(--color-accent); }
+
+.news-item__figure--placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+/* One column on narrow screens: the picture moves under the text and is capped
+   so a portrait does not fill the whole width. */
+@media (max-width: 760px) {
+  .news-item { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .news-item > :first-child,
+  .news-item > .news-item__figure { grid-column: 1 / -1; }
+  .news-item__figure,
+  img.news-item__figure { max-width: 22rem; }
+}
+
+.pub__tag {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-dark);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   10. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--color-line);
+  padding-block: clamp(2.5rem, 5vw, 3.5rem);
+  font-size: 0.9375rem;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+}
+.site-footer h4 {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: 0.85rem;
+}
+.site-footer p { color: var(--color-muted); margin-bottom: 0.4rem; }
+.footer-links { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin-bottom: 0.4rem; }
+.footer-bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+/* --------------------------------------------------------------------------
+   11. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: flex; }
+
+  /* Collapse the nav into a dropdown panel under the header. */
+  .nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1rem;
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav a {
+    padding-block: 0.85rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .nav a::after { display: none; }
+  .nav a:last-child { border-bottom: 0; }
+
+  .split, .person, .grid--2, .grid--3 { grid-template-columns: 1fr; }
+  .person__photo { max-width: 200px; }
+  .member-list li { grid-template-columns: 1fr; gap: 0.15rem; }
+}
+
+@media (max-width: 560px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .btn { width: 100%; justify-content: center; }
+  .btn-row { flex-direction: column; }
+}
+
+/* --------------------------------------------------------------------------
+   12. PRINT
+   -------------------------------------------------------------------------- */
+@media print {
+  .site-header, .notice, .nav-toggle, .site-footer { display: none; }
+  body { font-size: 11pt; color: #000; }
+  .hero { min-height: 0; background: none; color: #000; }
+  .hero h1, .hero p { color: #000; }
+  a { color: #000; }
+}
